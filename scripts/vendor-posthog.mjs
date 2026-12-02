@@ -100,7 +100,16 @@ const resolveCommit = version => {
 /* Sparse, shallow checkout of packages/browser at that exact commit. */
 const checkout = (commit, version) => {
   const dir = join(SOURCES, commit)
-  if (!existsSync(join(dir, '.git'))) {
+  /* An interrupted fetch leaves .git without a HEAD: start that checkout over. */
+  const fetched = () => {
+    try {
+      git(dir, 'rev-parse', '--verify', '-q', 'HEAD')
+      return true
+    } catch {
+      return false
+    }
+  }
+  if (!existsSync(join(dir, '.git')) || !fetched()) {
     rmSync(dir, { recursive: true, force: true })
     mkdirSync(dir, { recursive: true })
     git(dir, 'init', '-q')
