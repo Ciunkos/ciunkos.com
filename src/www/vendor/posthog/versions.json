@@ -1,5 +1,5 @@
 {
-  "current": "1.454.5-626f831f",
+  "current": "1.454.7-e72f08da",
   "versions": {
     "1.439.0": {
       "src": "/vendor/posthog/1.439.0/posthog.js",
@@ -50,6 +50,15 @@
       "src": "/vendor/posthog/1.454.5-626f831f/posthog.js",
       "integrity": "sha384-1d40Q4osD6iSjqM0GnVKtQ0KZkIKuu3RuNG6upfn+NU7bdiyQbmTgbXhXEd5cl9y",
       "commit": "a952404293cd2c88322dc3a855d1dbc87e27b1c9",
+      "esbuild": "0.28.2",
+      "entry": "scripts/posthog/entry.ts",
+      "vendored": "2026-12-02"
+    },
+    "1.454.7-e72f08da": {
+      "version": "1.454.7",
+      "src": "/vendor/posthog/1.454.7-e72f08da/posthog.js",
+      "integrity": "sha384-yspNBbX7JlObcTU81qtPElGom3LIdsvXyMS852wUseAwNCz8cfFdIsWbh3RwAaeb",
+      "commit": "bb26439fea6e6308e82c239bdab6995cf07b570e",
       "esbuild": "0.28.2",
       "entry": "scripts/posthog/entry.ts",
       "vendored": "2026-12-02"
