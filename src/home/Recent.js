@@ -127,6 +127,11 @@ export const apps = [
     icon: '/core-web-vitals-monitor/a/apple-touch-icon.png'
   },
   {
+    id: 'seoDesk',
+    path: '/domain-authority-checker',
+    icon: '/domain-authority-checker/a/apple-touch-icon.png'
+  },
+  {
     id: 'emailTest',
     path: '/email-spam-test',
     icon: '/email-spam-test/a/apple-touch-icon.png'

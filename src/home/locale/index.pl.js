@@ -55,6 +55,7 @@ export const recent = {
     llm: ['Lokalny model czy API?', 'Sprzęt, szybkość, koszt'],
     legacy: ['Przepisanie systemu', 'Delphi, Access, stary PHP'],
     vitalsDesk: ['Vitals Desk', 'Codzienne Core Web Vitals'],
+    seoDesk: ['SEO Desk', 'DR, DA i spam score'],
     emailTest: ['Email Test', 'Test maila: spam i wypis'],
     phishingChecker: ['Czy ten mail to oszustwo?', 'Sprawdzanie phishingu'],
     signatureDesk: ['Signature Desk', 'Stopki e-mail dla firm'],
@@ -111,6 +112,8 @@ export const recent = {
     llm: 'Czy model taki jak Bielik zmieści się w Twoim sprzęcie, jak szybko odpowie, ile kosztuje w porównaniu z API i gdzie leżą dane.',
     legacy:
       'Linie kodu i język na punkty funkcyjne, godziny i koszt przepisania, z agentami kodującymi i bez.',
+    seoDesk:
+      'Wpisz domenę: Domain Rating Ahrefs (nowy DR4 i stary DR3), Domain Authority i Spam Score z Moz, linki zwrotne i domeny odsyłające, co tydzień. Za darmo.',
     vitalsDesk:
       'Codzienny pomiar Core Web Vitals Twoich stron na spowolnionym telefonie: LCP, CLS i TBT ze zrzutem ekranu, mail, gdy strona zwolni, i odznaka do stopki. Za darmo.',
     emailTest:

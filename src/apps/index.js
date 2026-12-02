@@ -16,6 +16,7 @@ import { graph, breadcrumbs, personRef, websiteRef } from 'utils/schema'
 /* JSON-LD for /apps: the products first, then the apps that get a card in Now.js. */
 const products = [
   'vitalsDesk',
+  'seoDesk',
   'emailTest',
   'signatureDesk',
   'dashboardDesk',
