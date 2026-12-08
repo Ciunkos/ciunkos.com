@@ -111,6 +111,9 @@ const startPostHog = () => {
       try {
         if (internal) instance.register({ internal: true })
         else instance.unregister('internal')
+        // super properties live in ciunkos.com-wide localStorage:
+        // drop the ones other tools set and this one does not
+        for (const key of ['wersja', 'page']) instance.unregister(key)
         instance.register({
           app: 'ciunkos',
           lang: document.documentElement.lang,
