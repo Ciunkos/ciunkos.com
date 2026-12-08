@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+import test from 'node:test'
+
+// Since December 2026: Senior Forward Deployed Engineer at Nomtek. Checks the prerendered pages after `npm run build`.
+const dist = new URL('../../dist/', import.meta.url)
+if (!existsSync(dist)) throw new Error('dist/ is missing: run npm run build first')
+const page = name => readFileSync(new URL(name, dist), 'utf8')
+const nomtekLinks = html => html.match(/<a [^>]*nomtek\.com[^>]*>/g) ?? []
+const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\s+/g, ' ')
+
+test('resume: Nomtek is the current job and "Available now" is gone', () => {
+  const html = page('resume.html')
+  const body = text(html)
+  assert.match(body, /Nomtek · Senior Forward Deployed Engineer/)
+  assert.match(body, /December 2026 - present/)
+  assert.match(body, /Working as a Senior Forward Deployed Engineer for\s+Nomtek\s+now/)
+  assert.match(body, /Earliest availability from [A-Z][a-z]+ 20\d\d/)
+  assert.doesNotMatch(body, /Available now|available from/i)
+  assert.ok(body.indexOf('December 2026 - present') < body.indexOf('April 2023 - October 2026'))
+})
+
+test('home: a happy Nomtek badge in the hero', () => {
+  const html = page('index.html')
+  assert.match(html, /class="NomtekBadge"/)
+  assert.match(text(html), /I work with Nomtek now/)
+})
+
+for (const name of ['index.html', 'resume.html', 'about.html']) {
+  test(`${name}: Nomtek links are regular followed links`, () => {
+    const links = nomtekLinks(page(name))
+    assert.ok(links.length >= 1)
+    for (const a of links) {
+      assert.match(a, /rel="[^"]*noopener/)
+      assert.doesNotMatch(a, /nofollow|noreferrer/)
+      assert.match(a, /utm_source=ciunkos\.com/)
+    }
+  })
+}
+
+test('about: no "Available now"', () => {
+  assert.doesNotMatch(text(page('about.html')), /Available now/i)
+})

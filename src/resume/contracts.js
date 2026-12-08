@@ -2,6 +2,11 @@ import companies from './companies'
 
 export default [
   {
+    company: companies.Nomtek,
+    title: 'Senior Forward Deployed Engineer',
+    date: 'December 2026 - present'
+  },
+  {
     company: companies.Sanddev,
     title: 'Senior Full-Stack Engineer',
     date: 'April 2023 - October 2026',

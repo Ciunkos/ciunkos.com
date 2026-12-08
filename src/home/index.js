@@ -6,6 +6,7 @@ import posts from 'blog/posts'
 import { Page, Section, ActionButton, InlineLink } from 'components'
 import homeBackground from 'assets/home-background.jpg'
 import ogHome from 'assets/og-home.jpg'
+import nomtekLogo from 'assets/nomtek.png'
 import { PostHeader, PostAbstract, byPostDate } from 'blog/post'
 import locale from './locale'
 import Recent from './Recent'
@@ -54,6 +55,20 @@ const HomePage = () => (
     >
       <Section.Content padding-2>
         <h1>{locale.hero.title}</h1>
+
+        <p className="NomtekNow">
+          <a
+            className="NomtekBadge"
+            href="https://www.nomtek.com/?utm_source=ciunkos.com&utm_medium=referral&utm_campaign=fde&utm_content=home"
+            rel="noopener"
+          >
+            <img src={nomtekLogo} width="32" height="32" alt="" />
+            <span>
+              <strong>{locale.hero.nomtek.lead} 🎉</strong>{' '}
+              {locale.hero.nomtek.cta} <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        </p>
 
         <WelcomeMessage spacing-2>
           <BlogDescription>

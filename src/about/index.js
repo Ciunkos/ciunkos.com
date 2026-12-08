@@ -80,10 +80,18 @@ const AboutPage = () => (
           </p>
 
           <p>
-            Available now, in Wrocław or remote. Hiring for TypeScript, React or
-            AI agents? See{' '}
+            Since December 2026 I work with{' '}
+            <InlineLink
+              href="https://www.nomtek.com/services?utm_source=ciunkos.com&utm_medium=referral&utm_campaign=fde&utm_content=about"
+              rel="noopener"
+            >
+              Nomtek
+            </InlineLink>{' '}
+            as a Senior Forward Deployed Engineer, in Wrocław or remote. Need
+            web or mobile apps or AI agents built? We are happy to get your
+            project moving. See{' '}
             <InlineLink href="https://ciunkos.com/hire-me">
-              services, rates and the earliest start date
+              how I can help
             </InlineLink>
             , or write to me below.
           </p>

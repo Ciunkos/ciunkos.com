@@ -77,6 +77,46 @@
   }
 }
 
+/* December 2026: Senior Forward Deployed Engineer at Nomtek. Nomtek yellow (#ffc300) with near-black text. */
+.NomtekNow {
+  margin: 0 0 20px;
+}
+
+.NomtekBadge {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 8px 20px 8px 8px;
+  border-radius: 28px;
+  background: #ffc300;
+  color: #0f0f0f !important;
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  /* the hero gives its white text a shadow; dark text on yellow needs none */
+  text-shadow: none;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+}
+
+.NomtekBadge img {
+  flex: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #0f0f0f;
+}
+
+.NomtekBadge strong {
+  font-weight: 800;
+}
+
+.NomtekBadge:hover,
+.NomtekBadge:focus-visible {
+  background: #ffd400;
+}
+
 /* 2026: links from the 2017 hero to what I build now. */
 .RecentApps {
   margin-top: 24px;

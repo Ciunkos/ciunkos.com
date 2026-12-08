@@ -9,6 +9,11 @@ export const page = {
 }
 
 export const hero = {
+  // Senior Forward Deployed Engineer at Nomtek since December 2026
+  nomtek: {
+    lead: 'I work with Nomtek now',
+    cta: 'Need software built? We’re happy to get your project moving'
+  },
   title: (
     <>
       Przemysław{' '}

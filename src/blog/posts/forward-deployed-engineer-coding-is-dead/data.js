@@ -767,8 +767,8 @@ export const memelib = {
 export const hire = {
   title: { en: 'Looking for an FDE?', pl: 'Szukasz FDE?' },
   lead: {
-    en: 'I am available now, on contract or full time, remote from Wrocław with travel to you.',
-    pl: 'Jestem dostępny od zaraz, na kontrakt albo etat, zdalnie z Wrocławia z dojazdem do Ciebie.'
+    en: 'I work as a Forward Deployed Engineer with Nomtek now, remote from Wrocław with travel to you. Book a call and we will get your project moving.',
+    pl: 'Pracuję teraz z Nomtekiem jako Forward Deployed Engineer, zdalnie z Wrocławia z dojazdem do Ciebie. Umów rozmowę, a ruszymy z Twoim projektem.'
   },
   points: {
     en: [

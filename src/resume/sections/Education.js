@@ -11,9 +11,9 @@ const Contracts = ({ contracts }) => (
       <styled.Contract key={contract.date} {...contract.classes}>
         <styled.Subheader Subheader>{contract.date}</styled.Subheader>
         <p>
-          {contract.company} · {contract.title} ·{' '}
-          {contract.scope && `${contract.scope} · `}
-          {contract.tech}
+          {[contract.company, contract.title, contract.scope, contract.tech]
+            .filter(Boolean)
+            .join(' · ')}
         </p>
         <p>{contract.description}</p>
       </styled.Contract>
