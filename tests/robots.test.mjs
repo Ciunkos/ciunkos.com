@@ -17,3 +17,24 @@ test('robots.txt keeps crawlers out of redirect-only endpoints', () => {
 test('robots.txt allows everything else', () => {
   assert.doesNotMatch(robots, /^Disallow: \/$/m)
 })
+
+// Search engines find a tool's pages through these lines; SEO Desk was missing for its first week.
+test('robots.txt lists the sitemap of every Desk, once', () => {
+  const desks = [
+    '/domain-authority-checker/a/sitemap.xml',
+    '/seo/sitemap.xml',
+    '/core-web-vitals-monitor/a/sitemap.xml',
+    '/checks/sitemap.xml',
+    '/ai-visibility/a/sitemap.xml',
+    '/ai-prompt-testing/a/sitemap.xml',
+    '/quote-desk/a/sitemap.xml',
+    '/email-list-validator/a/sitemap.xml',
+    '/email-signature-generator/a/sitemap.xml',
+    '/posthog-dashboard-generator/a/sitemap.xml'
+  ]
+  for (const path of desks) {
+    assert.match(robots, new RegExp(`^Sitemap: https://ciunkos\\.com${path.replaceAll('.', '\\.')}$`, 'm'), path)
+  }
+  const all = robots.match(/^Sitemap: .*$/gm)
+  assert.equal(new Set(all).size, all.length)
+})
