@@ -1,12 +1,20 @@
-On 28 October 2026, Node.js 26 became the Active [Long Term Support](https://ciunkos.com/glossary/lts-and-end-of-life) line. Eight days earlier, Node.js 24 moved into Maintenance, which means security and critical bug fixes only. New projects should start on 26, and Node.js 24 gets security fixes until 30 April 2028.
+Node.js 26 is the Active LTS release. If you run Node.js 24, you have until 30 April 2028 to migrate before security support ends. Node.js 26 adds Temporal and gets support until 30 April 2029.
 
-> [!WARNING]
-> I'm not involved in the Node.js project. This post summarizes the official release notes, changelogs and docs, and links to them throughout.
+## Upgrading from Node.js 24 to 26 {#migration}
 
-> [!TLDR]
-> Upgrade in the next few months. Node.js 24 gets security fixes until April 2028, so there's no rush. Most apps need a version bump, a rebuild of any native addons not built on Node-API and, on custom or distroless Linux images, `libatomic`. Run the official codemods for the removed APIs, then search by hand for `fs.R_OK`, `fs.W_OK` and `fs.X_OK`, which now fail silently. Node.js 26 adds Temporal and new JavaScript from V8 14.6, and is supported until 30 April 2029.
+Start with your production image and a clean dependency install. Run the same tests on both versions. If something breaks, the first failure often tells you where to look.
 
-Node.js 26 also includes everything from the short-lived Node.js 25, so this post covers both releases. The biggest addition is Temporal, a date and time API that handles time zones. The V8 engine adds several language features, and a few long-deprecated APIs are gone. If you only need the migration steps, skip to [Breaking changes](#breaking-changes) or the [checklist](#checklist).
+- **Linux cannot load `libatomic.so.1`.** [Install the runtime library in the final image](#libatomic), including in multi-stage builds.
+- **CI says `corepack: command not found`.** [Install Corepack explicitly](#corepack) before calling Yarn or pnpm.
+- **A native module fails to load.** [Rebuild the addon](#native-addons) for the new runtime or check whether it uses Node-API.
+- **An API is missing or a permissions check silently passes.** [Check removed APIs](#removed-apis), especially `fs.R_OK`, `fs.W_OK` and `fs.X_OK`.
+- **Node rejects `--experimental-transform-types`.** [Check which TypeScript syntax you use](#typescript) before removing the flag.
+- **Server rendering trips over `localStorage`.** [Fix the browser check](#localstorage) before accessing storage.
+
+For the full migration, start with the [repository searches](#breaking-changes) and finish with the [rollout checklist](#checklist). If you are comparing releases, jump to [Temporal](#temporal) or [the other changes since Node.js 24](#whats-new).
+
+> [!NOTE]
+> I’m independent of the Node.js project. This guide covers changes introduced in both Node.js 25 and 26, with links to the [official release notes and documentation](#sources).
 
 ## Release schedule {#schedule}
 
@@ -26,7 +34,7 @@ Where each line stands, per the [Node.js release schedule](https://github.com/no
 
 ![Support phases of Node.js 22, 24, 25 and 26, with each line's end of life (EOL). Node.js 22's earlier phases start before 2025, off the left edge.](./images/support-timeline.jpg)
 
-Node.js 24 gets security patches for another year and a half. Temporal, the new JavaScript features and network restrictions in the permission model won't be backported to it, though. Upgrading early also leaves time to roll back if something goes wrong. Waiting for Node.js 27 doesn't help much, because it becomes LTS only in October 2027.
+Node.js 24 gets security patches for until April 2028. Temporal, the new JavaScript features and network restrictions in the permission model won't be backported to it, though. Upgrading early also leaves time to roll back if something goes wrong. Waiting for Node.js 27 doesn't help much, because it becomes LTS only in October 2027.
 
 ## Temporal is here {#temporal}
 
@@ -438,7 +446,7 @@ Only if they aren't built on Node-API. Addons compiled against V8 directly, or t
 
 ## Need a hand? {#hire}
 
-In a large or long-lived Node.js codebase, these changes add up: native addons, custom loaders, old dependencies on removed internals and a Node.js version pinned in five places. I do this kind of upgrade for clients. If you'd rather hand it off, [see how I work](https://ciunkos.com/hire-me).
+If your team needs help upgrading a production application, I work with [Nomtek’s web development team](https://www.nomtek.com/services/web-development?utm_source=ciunkos.com&utm_medium=referral&utm_campaign=fde&utm_content=node26-migration). Bring the Node.js versions you run, the failing build step and your rollback constraints. For a smaller review, see [how I handle Node.js upgrades](https://ciunkos.com/hire-typescript-developer).
 
 ## Sources {#sources}
 
