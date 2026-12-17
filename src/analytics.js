@@ -1,4 +1,5 @@
 /* eslint-disable no-underscore-dangle, prefer-rest-params, func-names */
+import { referral } from './utils/referral.mjs'
 import { POSTHOG_SDK } from './utils/posthog-sdk.mjs'
 
 /* Analytics start after the window load event, so they never compete with the first render.
@@ -126,6 +127,23 @@ const startPostHog = () => {
       }
     }
   })
+  const trackReferral = event => {
+    const props = referral(event)
+    if (!props || optedOut()) return
+    try {
+      window.posthog.capture('nomtek_clicked', {
+        ...props,
+        path: window.location.pathname,
+        lang: document.documentElement.lang,
+        app: 'ciunkos',
+        internal
+      })
+    } catch {
+      // Navigation works even if the analytics SDK is blocked.
+    }
+  }
+  document.addEventListener('click', trackReferral)
+  document.addEventListener('auxclick', trackReferral)
   posthogStarted = true
 }
 
