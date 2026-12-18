@@ -131,6 +131,15 @@ const AppsPage = () => (
             </styled.AppListItem>
           ))}
         </styled.AppList>
+        <p>
+          Building a tool for your customers?{' '}
+          <a
+            href="https://www.nomtek.com/services/web-development?utm_source=ciunkos.com&utm_medium=referral&utm_campaign=fde&utm_content=apps-web"
+            rel="noopener"
+          >
+            See how my team at Nomtek builds web apps
+          </a>
+        </p>
       </Section.Content>
     </Section>
 

@@ -41,3 +41,20 @@ for (const name of ['index.html', 'resume.html', 'about.html']) {
 test('about: no "Available now"', () => {
   assert.doesNotMatch(text(page('about.html')), /Available now/i)
 })
+
+for (const [file, placement, path] of [
+  ['index', 'home-project', '/contactus'],
+  ['resume', 'resume-team', '/contactus'],
+  ['apps', 'apps-web', '/services/web-development'],
+  ['node-js-26-lts-whats-new-and-how-to-upgrade', 'node26-checklist', '/contactus']
+]) {
+  test(`${file}: one attributed project link at ${placement}`, () => {
+    const links = nomtekLinks(page(file + '.html'))
+      .map(tag => new URL(tag.match(/href="([^"]+)"/)[1].replaceAll('&amp;', '&')))
+      .filter(url => url.searchParams.get('utm_content') === placement)
+    assert.equal(links.length, 1)
+    assert.equal(links[0].origin, 'https://www.nomtek.com')
+    assert.equal(links[0].pathname, path)
+    assert.equal(links[0].searchParams.get('utm_medium'), 'referral')
+  })
+}

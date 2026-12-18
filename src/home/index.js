@@ -59,12 +59,12 @@ const HomePage = () => (
         <p className="NomtekNow">
           <a
             className="NomtekBadge"
-            href="https://www.nomtek.com/?utm_source=ciunkos.com&utm_medium=referral&utm_campaign=fde&utm_content=home"
+            href="https://www.nomtek.com/contactus?utm_source=ciunkos.com&utm_medium=referral&utm_campaign=fde&utm_content=home-project"
             rel="noopener"
           >
             <img src={nomtekLogo} width="32" height="32" alt="" />
             <span>
-              <strong>{locale.hero.nomtek.lead} 🎉</strong>{' '}
+              <strong>{locale.hero.nomtek.lead}</strong>{' '}
               {locale.hero.nomtek.cta} <span aria-hidden="true">→</span>
             </span>
           </a>

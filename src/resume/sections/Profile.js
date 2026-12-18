@@ -11,7 +11,7 @@ import companies from '../companies'
 import { profile as cover } from './covers'
 
 const NOMTEK_URL =
-  'https://www.nomtek.com/?utm_source=ciunkos.com&utm_medium=referral&utm_campaign=fde&utm_content=resume'
+  'https://www.nomtek.com/contactus?utm_source=ciunkos.com&utm_medium=referral&utm_campaign=fde&utm_content=resume-team'
 
 // The month is computed when the page is viewed, so the prerendered text can be a build older:
 // after hydration the text is written again with today's value.
@@ -80,12 +80,13 @@ export default () => (
             Node.js daily, 10+ years of C#/.NET, Python when needed.
           </p>
           <styled.CurrentEmployment tag="p" media-no-print>
-            Working as a Senior Forward Deployed Engineer for{' '}
-            <InlineLink href={NOMTEK_URL} rel="noopener" target="_blank">
-              <em>{companies.Nomtek}</em>
-            </InlineLink>{' '}
+            Working as a Senior Forward Deployed Engineer for {companies.Nomtek}{' '}
             now. Earliest availability from <EarliestAvailabilityDate />, remote
-            preferred.
+            preferred. Need a full team?{' '}
+            <InlineLink href={NOMTEK_URL} rel="noopener" target="_blank">
+              Discuss your project with {companies.Nomtek}
+            </InlineLink>
+            .
           </styled.CurrentEmployment>
         </styled.AboutMe>
 
