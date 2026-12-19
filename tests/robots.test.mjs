@@ -33,21 +33,27 @@ test('robots.txt lists the sitemap of every Desk, once', () => {
     '/posthog-dashboard-generator/a/sitemap.xml'
   ]
   for (const path of desks) {
-    assert.match(robots, new RegExp(`^Sitemap: https://ciunkos\\.com${path.replaceAll('.', '\\.')}$`, 'm'), path)
+    assert.match(
+      robots,
+      new RegExp(
+        `^Sitemap: https://ciunkos\\.com${path.replaceAll('.', '\\.')}$`,
+        'm'
+      ),
+      path
+    )
   }
   const all = robots.match(/^Sitemap: .*$/gm)
   assert.equal(new Set(all).size, all.length)
 })
 
-test('short service and stack URLs resolve to existing hiring routes', () => {
+test('the short stack URL resolves to the stack page, and /services is left to its own page', () => {
   const redirects = readFileSync(
     new URL('../src/www/_redirects', import.meta.url),
     'utf8'
   )
-  for (const [from, to] of [
-    ['/services', '/hire-me'],
-    ['/stack', '/tech-stack']
-  ]) {
+  /* /services is a page of its own now (served by the hire Worker): a redirect here would shadow it. */
+  assert.ok(!/^\/services\b/m.test(redirects))
+  for (const [from, to] of [['/stack', '/tech-stack']]) {
     for (const suffix of ['', '/'])
       assert.ok(redirects.split('\n').includes(`${from}${suffix} ${to} 301`))
   }

@@ -56,7 +56,7 @@ const routes = [
   },
   {
     name: 'Services',
-    href: 'https://ciunkos.com/hire-me#services',
+    href: 'https://ciunkos.com/services',
     style: {
       justifySelf: 'flex-end',
       flexGrow: 0,
