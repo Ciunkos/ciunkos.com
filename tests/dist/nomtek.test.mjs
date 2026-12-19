@@ -59,7 +59,7 @@ for (const [file, placement, path] of [
   })
 }
 
-test('home emphasizes the team action within the tracked project link', () => {
+test('home emphasizes the contact action within the tracked project link', () => {
   const badge = page('index.html').match(/<a [^>]*utm_content=home-project[^>]*>(.*?)<\/a>/s)
-  assert.match(badge[1], /<strong>[^<]*team/i)
+  assert.match(badge[1], /<strong>Contact them about your app/i)
 })
