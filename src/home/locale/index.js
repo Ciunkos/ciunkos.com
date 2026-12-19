@@ -12,7 +12,7 @@ export const hero = {
   // Senior Forward Deployed Engineer at Nomtek since December 2026
   nomtek: {
     lead: 'I work with Nomtek now.',
-    cta: 'Tell my team about the app you want to build'
+    cta: 'Discuss your app with my team'
   },
   title: (
     <>

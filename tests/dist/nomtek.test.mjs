@@ -58,3 +58,8 @@ for (const [file, placement, path] of [
     assert.equal(links[0].searchParams.get('utm_medium'), 'referral')
   })
 }
+
+test('home emphasizes the team action within the tracked project link', () => {
+  const badge = page('index.html').match(/<a [^>]*utm_content=home-project[^>]*>(.*?)<\/a>/s)
+  assert.match(badge[1], /<strong>[^<]*team/i)
+})

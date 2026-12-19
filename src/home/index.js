@@ -64,8 +64,10 @@ const HomePage = () => (
           >
             <img src={nomtekLogo} width="32" height="32" alt="" />
             <span>
-              <strong>{locale.hero.nomtek.lead}</strong>{' '}
-              {locale.hero.nomtek.cta} <span aria-hidden="true">→</span>
+              {locale.hero.nomtek.lead}
+              <strong>
+                {locale.hero.nomtek.cta} <span aria-hidden="true">→</span>
+              </strong>
             </span>
           </a>
         </p>
