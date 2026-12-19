@@ -1,4 +1,10 @@
-Node.js 26 is the Active LTS release. If you run Node.js 24, you have until 30 April 2028 to migrate before security support ends. Node.js 26 adds Temporal and gets support until 30 April 2029.
+Node.js 26 became the Active LTS release on 28 October 2026. Node.js 24 still gets security fixes until 30 April 2028. If you’re starting a project, choose 26 for built-in Temporal and support through 30 April 2029.
+
+## Node.js 24 vs 26 LTS {#compare}
+
+- **Running 24 in production?** Keep it patched while you test 26 in CI. Check the [support dates for 22, 24 and 26](#schedule) before planning the rollout.
+- **Deploying a Linux container?** The same Dockerfile can build on 24 and fail on 26. Check for [libatomic in the final image](#libatomic) and [Corepack in the build stage](#corepack).
+- **Choosing a version for a new app?** With 26 you can use [Temporal for dates and time zones](#temporal). Check that your [native dependencies](#native-addons) support the new runtime first.
 
 ## Upgrading from Node.js 24 to 26 {#migration}
 
@@ -34,7 +40,7 @@ Where each line stands, per the [Node.js release schedule](https://github.com/no
 
 ![Support phases of Node.js 22, 24, 25 and 26, with each line's end of life (EOL). Node.js 22's earlier phases start before 2025, off the left edge.](./images/support-timeline.jpg)
 
-Node.js 24 gets security patches for until April 2028. Temporal, the new JavaScript features and network restrictions in the permission model won't be backported to it, though. Upgrading early also leaves time to roll back if something goes wrong. Waiting for Node.js 27 doesn't help much, because it becomes LTS only in October 2027.
+Node.js 24 gets security patches until April 2028. Temporal, the new JavaScript features and network restrictions in the permission model won't be backported to it, though. Upgrading early also leaves time to roll back if something goes wrong. Waiting for Node.js 27 doesn't help much, because it becomes LTS only in October 2027.
 
 ## Temporal is here {#temporal}
 

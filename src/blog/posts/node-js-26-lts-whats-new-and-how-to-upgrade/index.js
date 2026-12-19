@@ -25,7 +25,7 @@ export default {
   metaTitle: 'Node.js 26 LTS vs 24: Breaking Changes and Upgrade Guide',
   slug: 'node-js-26-lts-whats-new-and-how-to-upgrade',
   date: '2026-10-30',
-  updated: '2026-12-18',
+  updated: '2026-12-19',
   bylineLabel: 'Written, edited and reviewed by',
   authors: [
     { id: 'przemyslaw', role: 'Edited and reviewed' },
@@ -48,7 +48,7 @@ export default {
   shareImage,
   markdown,
   metaDescription:
-    'Upgrading from Node.js 24 to 26 LTS? Check for removed APIs, Corepack, native addons and Linux image issues. Use the fixes and rollout checklist.',
+    'Compare Node.js 24 and 26 LTS support dates, then test your upgrade. Find fixes for missing Corepack, libatomic, native addons and removed APIs.',
   description:
     'Node.js 26 replaced 24 as the Active LTS line in October 2026 and is supported until April 2029. It turns on Temporal, adds new JavaScript from V8 14.6 and removes APIs deprecated for years. Here is what you gain, what breaks on the way up from Node.js 24 and how to fix it.',
   readingTime: readingTime(markdown)
