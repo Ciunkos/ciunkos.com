@@ -457,7 +457,7 @@ Hooks only apply to modules loaded after they're registered, so keep them in the
 9. Deploy to staging and watch for `DeprecationWarning` and `ExperimentalWarning` before you go to production.
 10. If you maintain a library, keep Node.js 24 in the CI matrix until it reaches end of life in April 2028, and Node.js 22 until April 2027.
 
-**Blocked on a production upgrade?** [Discuss the migration with my team at Nomtek](https://www.nomtek.com/contactus?utm_source=ciunkos.com&utm_medium=referral&utm_campaign=fde&utm_content=node26-checklist). Include your current Node.js version, the first failing CI step and how much downtime you can tolerate.
+**Blocked on a production upgrade?** [Discuss the migration with Nomtek](https://www.nomtek.com/contactus?utm_source=ciunkos.com&utm_medium=referral&utm_campaign=fde&utm_content=node26-checklist). Include your current Node.js version, the first failing CI step and how much downtime you can tolerate.
 
 ## FAQ {#faq}
 
@@ -487,7 +487,7 @@ Only if they aren't built on Node-API. Addons compiled against V8 directly, or t
 
 ## Need a hand? {#hire}
 
-For a focused review, see [how I handle Node.js upgrades](https://ciunkos.com/hire-typescript-developer). For a larger rollout across services, see [what my team at Nomtek builds](https://www.nomtek.com/services/web-development?utm_source=ciunkos.com&utm_medium=referral&utm_campaign=fde&utm_content=node26-migration).
+For a focused review, see [how I handle Node.js upgrades](https://ciunkos.com/hire-typescript-developer). For a larger rollout across services, see [Nomtek’s web development services](https://www.nomtek.com/services/web-development?utm_source=ciunkos.com&utm_medium=referral&utm_campaign=fde&utm_content=node26-migration).
 
 ## Sources {#sources}
 

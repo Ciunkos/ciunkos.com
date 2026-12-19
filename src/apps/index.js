@@ -137,7 +137,7 @@ const AppsPage = () => (
             href="https://www.nomtek.com/services/web-development?utm_source=ciunkos.com&utm_medium=referral&utm_campaign=fde&utm_content=apps-web"
             rel="noopener"
           >
-            See how my team at Nomtek builds web apps
+            Explore web development at Nomtek
           </a>
         </p>
       </Section.Content>
