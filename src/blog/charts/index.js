@@ -7,6 +7,7 @@ import Hire from './Hire'
 import Layoffs from './Layoffs'
 import Loop from './Loop'
 import MemeLib from './MemeLib'
+import NodeRuntime from './NodeRuntime'
 import OpeningsVsHires from './OpeningsVsHires'
 import Pay from './Pay'
 import Poland from './Poland'
@@ -18,6 +19,7 @@ import Shifts from './Shifts'
 /* The figures a post can place with a ```chart block (see charts in ../markdown.js).
    The block's text is the key here. */
 const CHARTS = {
+  'node-runtime': NodeRuntime,
   'role-shift': RoleShift,
   'openings-vs-hires': OpeningsVsHires,
   poland: Poland,

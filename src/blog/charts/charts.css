@@ -1296,3 +1296,33 @@
 .VizSvg .VizTick.small {
   font-size: 10px;
 }
+
+.Viz .RuntimeMatrix {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: clamp(12px, 3.2vw, 15px);
+  font-variant-numeric: tabular-nums;
+}
+
+.RuntimeMatrix :is(th, td) {
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--viz-line);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.RuntimeMatrix th:first-child {
+  text-align: left;
+  width: 44%;
+}
+
+.RuntimeMatrix tbody th {
+  font-weight: 500;
+}
+
+.RuntimeChanged {
+  background: #e4effc;
+  box-shadow: inset 3px 0 var(--viz-up);
+  font-weight: 700;
+}

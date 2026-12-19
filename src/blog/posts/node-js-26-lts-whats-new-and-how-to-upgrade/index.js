@@ -39,7 +39,7 @@ export default {
       id: 'chatgpt',
       role: 'Edited and reviewed',
       description:
-        'AI assistant by OpenAI. Performed an adversarial technical review, edited the upgrade guidance, checked official sources and tested the code examples on Node.js 26.13.0.'
+        'AI assistant by OpenAI. Performed an adversarial technical review, edited the upgrade guidance, checked official sources and ran the comparison on Node.js 24.22.0 and 26.13.0.'
     }
   ],
   cover,
@@ -48,7 +48,7 @@ export default {
   shareImage,
   markdown,
   metaDescription:
-    'Compare Node.js 24 and 26 LTS support dates, then test your upgrade. Find fixes for missing Corepack, libatomic, native addons and removed APIs.',
+    'Compare Node.js 24 vs 26 LTS with eight reproducible checks, support dates and fixes for missing Corepack, libatomic, native addons and removed APIs.',
   description:
     'Node.js 26 replaced 24 as the Active LTS line in October 2026 and is supported until April 2029. It turns on Temporal, adds new JavaScript from V8 14.6 and removes APIs deprecated for years. Here is what you gain, what breaks on the way up from Node.js 24 and how to fix it.',
   readingTime: readingTime(markdown)

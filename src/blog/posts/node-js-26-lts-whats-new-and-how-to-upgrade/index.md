@@ -2,6 +2,8 @@ Node.js 26 became the Active LTS release on 28 October 2026. Node.js 24 still ge
 
 ## Node.js 24 vs 26 LTS {#compare}
 
+[Compare eight runtime checks](#runtime-check) or [jump to the upgrade fixes](#migration).
+
 - **Running 24 in production?** Keep it patched while you test 26 in CI. Check the [support dates for 22, 24 and 26](#schedule) before planning the rollout.
 - **Deploying a Linux container?** The same Dockerfile can build on 24 and fail on 26. Check for [libatomic in the final image](#libatomic) and [Corepack in the build stage](#corepack).
 - **Choosing a version for a new app?** With 26 you can use [Temporal for dates and time zones](#temporal). Check that your [native dependencies](#native-addons) support the new runtime first.
@@ -21,6 +23,35 @@ For the full migration, start with the [repository searches](#breaking-changes) 
 
 > [!NOTE]
 > I’m independent of the Node.js project. This guide covers changes introduced in both Node.js 25 and 26, with links to the [official release notes and documentation](#sources).
+
+## Node.js 24 vs 26 in eight runtime checks {#runtime-check}
+
+The easiest change to miss is `fs.R_OK`. On 24 it holds a number. On 26 it returns `undefined`, so `fs.accessSync(file, fs.R_OK)` can quietly fall back to checking whether the file exists. [Use `fs.constants.R_OK` on both versions](#removed-apis).
+
+```chart
+node-runtime
+```
+
+The module ABI is the binary interface version used by native addons. A change matters if an addon depends on that interface. [Node-API has its own compatibility rules](#native-addons). The `localStorage` row checks only whether the global exists. Reading it can still throw. The other six rows show JavaScript’s `typeof` result.
+
+### Run the comparison on your own Node.js versions {#reproduce}
+
+Save this as `probe.cjs` and run `node probe.cjs` in each environment. Try it inside your production image as well as on your laptop. Patch releases and runtime flags can change the results. Node.js 24 may also print a deprecation warning for `fs.R_OK`.
+
+```javascript
+const fs = require('node:fs')
+console.table({
+  version: process.version,
+  modules: process.versions.modules,
+  Temporal: typeof globalThis.Temporal,
+  'fs.R_OK': typeof fs.R_OK,
+  'fs.constants.R_OK': typeof fs.constants.R_OK,
+  localStorage: 'localStorage' in globalThis,
+  'Array.fromAsync': typeof Array.fromAsync,
+  'URLPattern': typeof URLPattern,
+  'Map.getOrInsert': typeof Map.prototype.getOrInsert
+})
+```
 
 ## Release schedule {#schedule}
 
@@ -177,6 +208,8 @@ The permission model has limits. The docs call it a seat belt for trusted code a
 - [`node:ffi`](https://nodejs.org/docs/latest-v26.x/api/ffi.html) calls native libraries without writing a C++ addon. It's experimental, but it has been on by default since 26.9.0. Under `--permission` it needs `--allow-ffi`. Still behind flags: `node:vfs` for virtual file systems, `node:bench` for benchmarks and an iterable streams API.
 
 ## Already in recent Node.js 24 releases {#helpers}
+
+If all you need is `Array.fromAsync` or `URLPattern`, both were available in [the Node.js 24.22.0 run above](#runtime-check). Check your oldest supported patch before using either in a library.
 
 Several features from Node.js 25 and 26 were backported to 24.x, in releases 24.14 to 24.22. If you're upgrading from an older 24, these are new to you too.
 
