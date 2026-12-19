@@ -24,3 +24,12 @@ test('runtime comparison is available before hydration and links to the migratio
   }
   assert.ok(html.includes('id="runtime-check"') && html.includes('id="reproduce"'))
 })
+
+test('the comparison has a native filter and all results before scripts load', () => {
+  const html = readFileSync('dist/node-js-26-lts-whats-new-and-how-to-upgrade.html', 'utf8')
+  const figure = html.match(/<figure[^>]*data-chart="node-runtime"[^>]*>([\s\S]*?)<\/figure>/)?.[1]
+  assert.ok(figure?.includes('type="checkbox"'))
+  assert.equal(figure.match(/scope="row"/g).length, 8)
+  assert.equal(figure.match(/class="RuntimeChanged"/g).length, 5)
+  assert.ok(figure.includes('download="node-24-vs-26.csv"'))
+})
