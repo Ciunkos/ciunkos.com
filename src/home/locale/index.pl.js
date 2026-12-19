@@ -8,8 +8,8 @@ export const page = {
 
 export const hero = {
   nomtek: {
-    lead: 'Pracuję teraz w Nomteku.',
-    cta: 'Opowiedz mojemu zespołowi o aplikacji, którą chcesz zbudować'
+    lead: 'Współpracuję z Nomtekiem.',
+    cta: 'Zapytaj o budowę aplikacji'
   },
   title: 'Cześć!',
   paragraphs: [
