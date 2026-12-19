@@ -31,3 +31,7 @@ PostHog.__defaultExtensionClasses = {
   sessionRecording: SessionRecording
 }
 init_from_snippet()
+
+// Shared, first-party CTA exposure measurement, after each site's consent and SDK initialization.
+import { startCtas } from './cta.mjs'
+startCtas(window.posthog, window)
