@@ -38,6 +38,7 @@ export const recent = {
     memelib: ['Memylib', 'Moja kolekcja memów i GIF-ów do rozmów'],
     codewarriors: ['CodeWarriors', 'Arena programistyczna w stylu RPG'],
     avatar: ['Przemo Call', 'Angielski na wideorozmowie z AI-mną'],
+    radar: ['Radar', 'Skieruj telefon w niebo i zobacz, co to za samolot'],
     riddle: ['Ty i Przemysław?', 'Zagadka: strona rekrutacyjna'],
     przemo: ['Przemo', 'Flack: napisz do mnie-AI, zawsze odpisze'],
     migawki: ['Migawki', 'Zaczęło się od piosenki, skończyło na grze'],
@@ -84,6 +85,8 @@ export const recent = {
     wyrocznia: ['Wyrocznia', 'Zapytaj Klaudię o cokolwiek: tak albo nie']
   },
   long: {
+    radar:
+      'Niebo w AR w przeglądarce. Skieruj telefon w górę, a zobaczysz, co nad Tobą leci: typ, zdjęcie, trasa, cywilny czy wojskowy. Nocą podpisuje gwiazdy, a mapa pokazuje ruch nad całą Polską.',
     codewarriors:
       'Arena programistyczna w stylu RPG: polowania na bugi, code review, projekty na istniejącym kodzie sprawdzane Playwrightem i axe, symulator rozmowy rekrutacyjnej i pojedynki na żywo.',
     avatar:

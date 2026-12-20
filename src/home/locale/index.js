@@ -50,6 +50,7 @@ export const recent = {
     memelib: ['Memelib', 'My collection of memes and reaction GIFs'],
     codewarriors: ['CodeWarriors', 'Coding arena with an RPG skin'],
     avatar: ['Przemo Call', 'Practise English on a video call with AI me'],
+    radar: ['Radar', 'Point your phone at the sky, see which plane it is'],
     riddle: ['You 🤝 Przemysław?', 'Riddle me this: a hire page'],
     przemo: ['Przemo', 'Flack: DM the AI me, it always replies'],
     migawki: ['Migawki', 'Started as a song, ended as a game'],
@@ -93,6 +94,8 @@ export const recent = {
     wyrocznia: ['Wyrocznia', 'Ask Klaudia anything, she says yes or no']
   },
   long: {
+    radar:
+      'An AR sky viewer in the browser. Point your phone up and it names the plane overhead: type, photo, route, civil or military. At night it names the stars, and a map shows the traffic over all of Poland.',
     codewarriors:
       'A coding arena with an RPG skin: bug hunts, code reviews, projects on existing code checked by Playwright and axe, an interview simulator and live duels.',
     avatar:

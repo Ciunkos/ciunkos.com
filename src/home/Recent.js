@@ -25,6 +25,12 @@ export const apps = [
   },
   { id: 'avatar', path: '/avatar', icon: avatarIcon, hero: true },
   {
+    id: 'radar',
+    path: '/radar',
+    icon: '/radar/apple-touch-icon.png',
+    hero: true
+  },
+  {
     id: 'riddle',
     path: '/you-and-przemyslaw',
     icon: '/hire/favicon/riddle-180.png',
