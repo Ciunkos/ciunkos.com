@@ -14,7 +14,7 @@
    and replays its queue. */
 import { PostHog, init_from_snippet } from 'posthog-src/posthog-core'
 import { BrowserAutocapture } from 'posthog-src/browser-autocapture'
-import { WebVitalsAutocapture } from 'posthog-src/extensions/web-vitals'
+import { BrowserWebVitalsAutocapture } from 'posthog-src/browser-web-vitals'
 import { ExceptionObserver } from 'posthog-src/extensions/exception-autocapture'
 import { PostHogExceptions } from 'posthog-src/posthog-exceptions'
 import { SessionRecording } from 'posthog-src/extensions/replay/session-recording'
@@ -25,7 +25,7 @@ import 'posthog-js/dist/lazy-recorder.js'
 
 PostHog.__defaultExtensionClasses = {
   autocapture: BrowserAutocapture,
-  webVitalsAutocapture: WebVitalsAutocapture,
+  webVitalsAutocapture: BrowserWebVitalsAutocapture,
   exceptionObserver: ExceptionObserver,
   exceptions: PostHogExceptions,
   sessionRecording: SessionRecording

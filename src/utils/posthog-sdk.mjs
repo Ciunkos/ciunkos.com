@@ -2,7 +2,7 @@
    Copies in other repos (src/shared/posthog-sdk.mjs) are synced with
    ciunkos.com/scripts/check-posthog-copies.mjs --fix. */
 export const POSTHOG_SDK = {
-  version: "1.454.8",
-  src: "/vendor/posthog/1.454.8-36076ca9/posthog.js",
-  integrity: "sha384-CzNghRqErSuyEh0Bt4Oegzd+OYaQfabZogGmqPzLsNlZ2TcJiTr0jYb+t6ESLa5j"
+  version: "1.458.9",
+  src: "/vendor/posthog/1.458.9-722f25c3/posthog.js",
+  integrity: "sha384-DDsLQD2Q7fgug97d8fawxr1/i42rcyWVcATQeYfDduHA44Z85CJ7VFqApDXx7KKQ"
 }
