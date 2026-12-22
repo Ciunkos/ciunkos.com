@@ -2,7 +2,7 @@
 // ~/hire/src/data/obietnica.mjs: fully booked with Nomtek, no start date, no promises,
 // and a personal reply within 24 hours on working days.
 export const REPLY =
-  'I reply within 24 hours on working days, personally. Weekend messages: by Monday noon.'
+  'I reply within 24 hours on working days, personally. If I am late, the first hour of work is free. Weekend messages: by Monday noon.'
 
 export const BOOKED =
   'I am fully booked with Nomtek, but happy to hear about just about anything. I may help with a cool project or advise over chat and email, with no guaranteed availability.'

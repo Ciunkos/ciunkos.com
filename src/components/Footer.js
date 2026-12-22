@@ -13,7 +13,7 @@ const VITALS_LABEL =
   'Core Web Vitals of the ciunkos.com home page, measured daily by Vitals Desk'
 
 const NOTE =
-  'Source code of this site is on GitHub (ciunkos/ciunkos.com); background images from unsplash.com.'
+  'If I reply late, the first hour of work is free. Source code of this site is on GitHub (ciunkos/ciunkos.com); background images from unsplash.com.'
 
 // the badge is drawn by a separate service that can take seconds to answer, so it is
 // only requested after the page's load event and never holds the page back; it goes into

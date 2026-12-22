@@ -39,11 +39,12 @@ for (const name of ['index.html', 'resume.html', 'about.html']) {
   })
 }
 
-test('about: fully booked, a reply within 24 hours and no "Available now" or free hour', () => {
+test('about: fully booked, a reply within 24 hours or a free hour, and no "Available now"', () => {
   const body = text(page('about.html'))
   assert.match(body, /I reply within 24 hours on working days/)
   assert.match(body, /fully booked with Nomtek/)
-  assert.doesNotMatch(body, /Available now|first hour of work/i)
+  assert.match(body, /If I am late, the first hour of work is free/)
+  assert.doesNotMatch(body, /Available now/i)
 })
 
 for (const [file, placement, path] of [
