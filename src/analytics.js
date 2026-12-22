@@ -46,6 +46,14 @@ const internalFlag = () => {
   }
 }
 
+// A chat link from an email (/#chat-…) holds the key to that conversation. The chat
+// widget takes it out of the address first; if it failed to load, this does.
+const dropChatKey = () => {
+  const { location, history } = window
+  if (!location.hash.startsWith('#chat-')) return
+  history.replaceState(history.state, '', location.pathname + location.search)
+}
+
 let posthogStarted = false
 
 const optedOut = () => {
@@ -78,7 +86,10 @@ const startPostHog = () => {
     script.crossOrigin = 'anonymous'
     script.integrity = POSTHOG_SDK.integrity
     script.src = POSTHOG_SDK.src
-    afterLoad(() => document.head.appendChild(script), 800)
+    afterLoad(() => {
+      dropChatKey()
+      document.head.appendChild(script)
+    }, 800)
     p._i.push([token, options])
   }
   p.__SV = 1
