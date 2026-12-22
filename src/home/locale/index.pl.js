@@ -78,7 +78,7 @@ export const recent = {
     posthogBlocker: ['PostHog Blocker ⛔🦔', 'Twoje wizyty poza PostHogiem'],
     validator: ['Walidator pomysłu', 'Raport AI, za darmo'],
     dns: ['Sprawdź SPF, DKIM, DMARC', 'Ocena DNS poczty'],
-    configurator: ['Konfigurator współpracy', 'Cena i termin startu'],
+    configurator: ['Konfigurator współpracy', 'Godziny i widełki ceny'],
     glossary: ['Słownik', 'AI, poczta, analityka'],
     kalkulator: ['Kalkulator B2B vs UoP', 'Umowy w Polsce, 2026'],
     korpo: ['Korpo Tłumacz', 'Korpomowa na ludzki i z powrotem'],

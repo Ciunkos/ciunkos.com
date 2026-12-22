@@ -2,6 +2,8 @@
    versions of the post read this file, so a figure can't say one thing in English and
    another in Polish. Text is { en, pl }. */
 
+import { BOOKED, BOOKED_PL } from 'utils/availability'
+
 export const SOURCES = {
   lenny: {
     name: "TrueUp via Lenny's Newsletter",
@@ -767,19 +769,19 @@ export const memelib = {
 export const hire = {
   title: { en: 'Looking for an FDE?', pl: 'Szukasz FDE?' },
   lead: {
-    en: 'I work as a Forward Deployed Engineer with Nomtek now, remote from Wrocław with travel to you. Book a call and we will get your project moving.',
-    pl: 'Pracuję teraz z Nomtekiem jako Forward Deployed Engineer, zdalnie z Wrocławia z dojazdem do Ciebie. Umów rozmowę, a ruszymy z Twoim projektem.'
+    en: `I work as a Forward Deployed Engineer with Nomtek now. ${BOOKED}`,
+    pl: `Pracuję teraz w Nomteku jako Forward Deployed Engineer. ${BOOKED_PL}`
   },
   points: {
     en: [
       '15+ years of shipping software, nine of them embedded in client teams',
       'Building agents since 2024: tool calling, evals, cost caps',
-      'Scope and price in writing within 24 hours of the call'
+      'A personal reply within 24 hours on working days'
     ],
     pl: [
       '15+ lat dostarczania oprogramowania, z czego dziewięć w zespołach klientów',
       'Agenci od 2024: tool calling, ewaluacje, limity kosztów',
-      'Zakres i cena na piśmie w 24 godziny po rozmowie'
+      'Osobista odpowiedź w ciągu 24 godzin w dni robocze'
     ]
   },
   call: { en: 'Book a 30-minute call', pl: 'Umów 30 minut rozmowy' },

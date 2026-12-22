@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React from 'react'
 
 import styled from 'styled'
 import { Section, ActionButton, InlineLink, Button, linkIf } from 'components'
@@ -6,26 +6,9 @@ import ProfilePicture from 'assets/profile-picture.jpg'
 import bio from 'resume/bio'
 import { ArrowDownward } from 'icons'
 import Social from 'social'
-import { formatEarliestAvailability } from '../availability'
+import { nomtekContact } from 'utils/availability'
 import companies from '../companies'
 import { profile as cover } from './covers'
-
-const NOMTEK_URL =
-  'https://www.nomtek.com/contactus?utm_source=ciunkos.com&utm_medium=referral&utm_campaign=fde&utm_content=resume-team'
-
-// The month is computed when the page is viewed, so the prerendered text can be a build older:
-// after hydration the text is written again with today's value.
-const EarliestAvailabilityDate = () => {
-  const element = useRef(null)
-  useEffect(() => {
-    element.current.textContent = formatEarliestAvailability(new Date())
-  }, [])
-  return (
-    <span ref={element} suppressHydrationWarning>
-      {formatEarliestAvailability(new Date())}
-    </span>
-  )
-}
 
 const Bio = () => (
   <styled.Bio spacing>
@@ -81,10 +64,14 @@ export default () => (
           </p>
           <styled.CurrentEmployment tag="p" media-no-print>
             Working as a Senior Forward Deployed Engineer for {companies.Nomtek}{' '}
-            now. Earliest availability from <EarliestAvailabilityDate />, remote
-            preferred. Need a full team?{' '}
-            <InlineLink href={NOMTEK_URL} rel="noopener" target="_blank">
-              Discuss your project with {companies.Nomtek}
+            now. Fully booked, but happy to hear about just about anything. For
+            work inquiries,{' '}
+            <InlineLink
+              href={nomtekContact('resume-team')}
+              rel="noopener"
+              target="_blank"
+            >
+              contact {companies.Nomtek} directly
             </InlineLink>
             .
           </styled.CurrentEmployment>

@@ -9,6 +9,7 @@ import cover from './cover.jpg'
 import background from './background.jpg'
 import dates from '../dates.json'
 import { graph, breadcrumbs, personRef, websiteRef } from 'utils/schema'
+import { BOOKED, REPLY, WORK, nomtekContact } from 'utils/availability'
 
 const URL_ABOUT = 'https://ciunkos.com/about'
 const TITLE = 'About Przemysław Zalewski (Ciunkos), senior full-stack engineer'
@@ -124,8 +125,13 @@ const AboutPage = () => (
               .
             </p>
             <p>
-              I reply within 24 hours on working days, personally. If I am late,
-              the first hour of work is free.
+              {REPLY} {BOOKED}
+            </p>
+            <p>
+              {WORK}{' '}
+              <InlineLink href={nomtekContact('about-contact')} rel="noopener">
+                Contact Nomtek
+              </InlineLink>
             </p>
           </div>
         </styled.About>

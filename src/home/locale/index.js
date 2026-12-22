@@ -87,7 +87,7 @@ export const recent = {
     posthogBlocker: ['PostHog Blocker ⛔🦔', 'Keep your visits out of PostHog'],
     validator: ['Business idea validator', 'AI report, free'],
     dns: ['SPF, DKIM, DMARC checker', 'Email DNS grade'],
-    configurator: ['Engagement configurator', 'Price and start date'],
+    configurator: ['Engagement configurator', 'Hours and price range'],
     glossary: ['Glossary', 'AI, email, analytics'],
     kalkulator: ['B2B vs UoP calculator', 'Polish contracts, 2026'],
     korpo: ['Korpo Tłumacz', 'Corporate speak into plain words'],
@@ -163,7 +163,7 @@ export const recent = {
       'Ten rubrics scored by AI with quotes from your idea, a fixed-rule verdict and three cheap experiments.',
     dns: 'Grades a domain’s email DNS: SPF with nested lookups, DKIM, DMARC, MTA-STS, TLS-RPT, BIMI and DNSSEC.',
     configurator:
-      'Pick the kind of work and its size, see hours, a price range and the earliest start date.',
+      'Pick the kind of work and its size, see hours and a reference price range.',
     glossary:
       'AI engineering, software projects, email, product analytics and AI search in plain English, each term with one thing to do in practice.'
   },

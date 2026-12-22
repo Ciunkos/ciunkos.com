@@ -15,7 +15,8 @@ test('resume: Nomtek is the current job and "Available now" is gone', () => {
   assert.match(body, /Nomtek · Senior Forward Deployed Engineer/)
   assert.match(body, /December 2026 - present/)
   assert.match(body, /Working as a Senior Forward Deployed Engineer for\s+Nomtek\s+now/)
-  assert.match(body, /Earliest availability from [A-Z][a-z]+ 20\d\d/)
+  assert.match(body, /Fully booked, but happy to hear about just about anything/)
+  assert.doesNotMatch(body, /Earliest availability/)
   assert.doesNotMatch(body, /Available now|available from/i)
   assert.ok(body.indexOf('December 2026 - present') < body.indexOf('April 2023 - October 2026'))
 })
@@ -38,8 +39,11 @@ for (const name of ['index.html', 'resume.html', 'about.html']) {
   })
 }
 
-test('about: no "Available now"', () => {
-  assert.doesNotMatch(text(page('about.html')), /Available now/i)
+test('about: fully booked, a reply within 24 hours and no "Available now" or free hour', () => {
+  const body = text(page('about.html'))
+  assert.match(body, /I reply within 24 hours on working days/)
+  assert.match(body, /fully booked with Nomtek/)
+  assert.doesNotMatch(body, /Available now|first hour of work/i)
 })
 
 for (const [file, placement, path] of [
