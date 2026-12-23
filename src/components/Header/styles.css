@@ -186,3 +186,25 @@
     font-size: 18px !important;
   }
 }
+
+/* A narrow phone has room for one icon less: search stays, About is in the footer. */
+@media (max-width: 389px) {
+  .nav-about {
+    display: none !important;
+  }
+}
+
+/* A magnifier says it alone; its name is in the title. */
+.nav-search .ActionName.ActionName {
+  display: none !important;
+}
+
+.nav-search {
+  flex: 0 0 24px !important;
+}
+
+@media (min-width: 640px) {
+  .nav-search {
+    flex-basis: 56px !important;
+  }
+}

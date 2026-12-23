@@ -2,7 +2,7 @@ import React from 'react'
 
 import styled from 'styled'
 import PageIcon from 'assets/page-icon.jpg'
-import { Apps, PermContactCalendar, InfoOutline, Work } from 'icons'
+import { Apps, PermContactCalendar, InfoOutline, Search, Work } from 'icons'
 import HeaderBar from './HeaderBar'
 import HeaderContainer from './HeaderContainer'
 
@@ -111,9 +111,26 @@ const routes = [
     },
     classes: {
       navbaritem: true,
-      headeritem: true
+      headeritem: true,
+      'nav-about': true
     },
     icon: <InfoOutline />
+  },
+  {
+    name: 'Search',
+    title: 'Search this site',
+    href: 'https://ciunkos.com/search',
+    style: {
+      justifySelf: 'flex-end',
+      flexGrow: 0,
+      flexShrink: 1
+    },
+    classes: {
+      navbaritem: true,
+      headeritem: true,
+      'nav-search': true
+    },
+    icon: <Search />
   },
   {
     name: 'Hire me',
