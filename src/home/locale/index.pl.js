@@ -60,7 +60,7 @@ export const recent = {
     llm: ['Lokalny model czy API?', 'Sprzęt, szybkość, koszt'],
     legacy: ['Przepisanie systemu', 'Delphi, Access, stary PHP'],
     vitalsDesk: ['Vitals Desk', 'Codzienne Core Web Vitals'],
-    seoDesk: ['SEO Desk', 'DR, DA i spam score'],
+    seoDesk: ['SEO Desk', 'Domain Rating i test w AI'],
     emailTest: ['Email Test', 'Test maila: spam i wypis'],
     phishingChecker: ['Czy ten mail to oszustwo?', 'Sprawdzanie phishingu'],
     signatureDesk: ['Signature Desk', 'Stopki e-mail dla firm'],
@@ -120,7 +120,7 @@ export const recent = {
     legacy:
       'Linie kodu i język na punkty funkcyjne, godziny i koszt przepisania, z agentami kodującymi i bez.',
     seoDesk:
-      'Wpisz domenę: Domain Rating Ahrefs (nowy DR4 i stary DR3), Domain Authority i Spam Score z Moz, linki zwrotne i domeny odsyłające, co tydzień. Za darmo.',
+      'Wpisz domenę: Domain Rating Ahrefs (zapowiedź DR4 i obecny DR3), pozycje w Majestic, Tranco i Chrome, wiek domeny i to, co o stronie wiedzą modele AI. Pomiar co tydzień. Za darmo.',
     vitalsDesk:
       'Codzienny pomiar Core Web Vitals Twoich stron na spowolnionym telefonie: LCP, CLS i TBT ze zrzutem ekranu, mail, gdy strona zwolni, i odznaka do stopki. Za darmo.',
     emailTest:

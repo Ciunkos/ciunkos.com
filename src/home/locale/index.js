@@ -69,7 +69,7 @@ export const recent = {
     llm: ['Local model or API?', 'Hardware, speed, cost'],
     legacy: ['Legacy rewrite estimate', 'Delphi, Access, old PHP'],
     vitalsDesk: ['Vitals Desk', 'Daily Core Web Vitals'],
-    seoDesk: ['SEO Desk', 'DR, DA and spam score'],
+    seoDesk: ['SEO Desk', 'Domain Rating and AI check'],
     emailTest: ['Email Test', 'Spam and unsubscribe test'],
     phishingChecker: ['Phishing email checker', 'Is this email a scam?'],
     signatureDesk: ['Signature Desk', 'Team email signatures'],
@@ -129,7 +129,7 @@ export const recent = {
     legacy:
       'Lines of code and language to function points, hours and cost of a rewrite, with and without coding agents.',
     seoDesk:
-      'Type a domain: Ahrefs Domain Rating (new DR4 and old DR3), Moz Domain Authority and Spam Score, backlinks and referring domains, tracked weekly. Free.',
+      'Type a domain: Ahrefs Domain Rating (the DR4 preview and the current DR3), Majestic, Tranco and Chrome ranks, domain age and what AI models know about the site. Weekly tracking. Free.',
     vitalsDesk:
       'A daily Core Web Vitals check of your pages on a throttled phone: LCP, CLS and TBT with a screenshot, an email when a page gets slower, and a badge for your footer. Free.',
     emailTest:
