@@ -30,6 +30,7 @@ export const recent = {
   more: 'Wszystkie aplikacje i darmowe narzędzia z 2026',
   nowLead:
     'Małe narzędzia i strony, które zbudowałem i utrzymuję na Cloudflare w 2026. Wszystkie za darmo, bez zakładania konta.',
+  watchPath: '/ogladaj',
   memelibHref: 'https://ciunkos.com/memylib',
   nowTools: 'Mniejsze darmowe narzędzia:',
   nowNote:
@@ -38,6 +39,10 @@ export const recent = {
     memelib: ['Memylib', 'Moja kolekcja memów i GIF-ów do rozmów'],
     codewarriors: ['CodeWarriors', 'Arena programistyczna w stylu RPG'],
     avatar: ['Przemo Call', 'Angielski na wideorozmowie z AI-mną'],
+    watch: [
+      'Spokojne sceny na telewizor',
+      'Kominek, deszcz, akwarium, bez reklam'
+    ],
     radar: ['Radar', 'Skieruj telefon w niebo i zobacz, co to za samolot'],
     riddle: ['Ty i Przemysław?', 'Zagadka: strona rekrutacyjna'],
     przemo: ['Przemo', 'Flack: napisz do mnie-AI, zawsze odpisze'],
@@ -85,6 +90,8 @@ export const recent = {
     wyrocznia: ['Wyrocznia', 'Zapytaj Klaudię o cokolwiek: tak albo nie']
   },
   long: {
+    watch:
+      'Ciche filmy na cały ekran telewizora, które grają w kółko: kominek, deszcz za oknem, akwarium, noc w kosmosie, stajenka betlejemska. Otwórz stronę w przeglądarce telewizora i naciśnij OK na pilocie.',
     radar:
       'Niebo w AR w przeglądarce. Skieruj telefon w górę, a zobaczysz, co nad Tobą leci: typ, zdjęcie, trasa, cywilny czy wojskowy. Nocą podpisuje gwiazdy, a mapa pokazuje ruch nad całą Polską.',
     codewarriors:

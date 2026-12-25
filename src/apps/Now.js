@@ -6,6 +6,7 @@ import locale from 'home/locale'
 import toolIcon from './toolIcons'
 import codewarriors from './2026/shot-2026-codewarriors.jpg'
 import avatar from './2026/shot-2026-avatar.jpg'
+import watch from './2026/shot-2026-watch.jpg'
 import radar from './2026/shot-2026-radar.jpg'
 import riddle from './2026/shot-2026-riddle.jpg'
 import przemo from './2026/shot-2026-przemo.jpg'
@@ -28,6 +29,7 @@ const vectorIcon = icon => icon.replace(/apple-touch-icon\.png$/, 'favicon.svg')
 const shots = {
   codewarriors,
   avatar,
+  watch,
   radar,
   riddle,
   przemo,

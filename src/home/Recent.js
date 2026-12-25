@@ -8,6 +8,7 @@ import przemoIcon from 'apps/2026/icon-przemo.png'
 import codewarriorsIcon from 'apps/2026/icon-codewarriors.png'
 // 80 x 80 copy of /avatar/przemo.jpg
 import avatarIcon from 'apps/2026/icon-avatar.png'
+import watchIcon from 'apps/2026/icon-watch.png'
 // 80 x 80 copy of /sliding-puzzle/icons/icon-192.png
 import puzzleIcon from 'apps/2026/icon-puzzle.png'
 
@@ -24,6 +25,7 @@ export const apps = [
     hero: true
   },
   { id: 'avatar', path: '/avatar', icon: avatarIcon, hero: true },
+  { id: 'watch', path: locale.recent.watchPath, icon: watchIcon, hero: true },
   {
     id: 'radar',
     path: '/radar',

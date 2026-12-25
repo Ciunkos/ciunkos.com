@@ -42,6 +42,7 @@ export const recent = {
   more: 'All 2026 apps and free tools',
   nowLead:
     'Small tools and pages I built and run on Cloudflare in 2026. All free, no account needed.',
+  watchPath: '/watch',
   memelibHref: 'https://ciunkos.com/memelib',
   nowTools: 'Smaller free tools:',
   nowNote:
@@ -50,6 +51,10 @@ export const recent = {
     memelib: ['Memelib', 'My collection of memes and reaction GIFs'],
     codewarriors: ['CodeWarriors', 'Coding arena with an RPG skin'],
     avatar: ['Przemo Call', 'Practise English on a video call with AI me'],
+    watch: [
+      'Calm scenes for your TV',
+      'A fireplace, rain, an aquarium, no ads'
+    ],
     radar: ['Radar', 'Point your phone at the sky, see which plane it is'],
     riddle: ['You 🤝 Przemysław?', 'Riddle me this: a hire page'],
     przemo: ['Przemo', 'Flack: DM the AI me, it always replies'],
@@ -94,6 +99,8 @@ export const recent = {
     wyrocznia: ['Wyrocznia', 'Ask Klaudia anything, she says yes or no']
   },
   long: {
+    watch:
+      'Quiet videos that fill the TV and repeat by themselves: a fireplace, rain on a window, an aquarium, a night in space, a Bethlehem stable. Open the page in the TV’s own browser and press OK on the remote.',
     radar:
       'An AR sky viewer in the browser. Point your phone up and it names the plane overhead: type, photo, route, civil or military. At night it names the stars, and a map shows the traffic over all of Poland.',
     codewarriors:
