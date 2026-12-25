@@ -33,17 +33,20 @@ const routes = [
 ]
 
 // Pages other workers serve on this domain. The first two publish no sitemap of their own.
-// The TV scenes have one (/watch/sitemap.xml, in robots.txt); their two front pages are here
-// as well, so that the main sitemap leads to them.
-const watch = ['en', 'pl', 'x-default'].map(lang => ({
-  lang,
-  href: `https://ciunkos.com${lang === 'pl' ? '/ogladaj' : '/watch'}`
-}))
+// The TV scenes and the shop have one each (/watch/sitemap.xml, /shop/sitemap.xml, in
+// robots.txt); their two front pages are here as well, so that the main sitemap leads to them.
+const twin = (en, pl) => {
+  const alternates = ['en', 'pl', 'x-default'].map(lang => ({
+    lang,
+    href: `https://ciunkos.com${lang === 'pl' ? pl : en}`
+  }))
+  return [en, pl].map(pathname => ({ pathname, alternates }))
+}
 const externalPages = [
   { pathname: '/migawki' },
   { pathname: '/sliding-puzzle' },
-  { pathname: '/watch', alternates: watch },
-  { pathname: '/ogladaj', alternates: watch }
+  ...twin('/watch', '/ogladaj'),
+  ...twin('/shop', '/sklep')
 ]
 
 const main = async () => {
