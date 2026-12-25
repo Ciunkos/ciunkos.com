@@ -32,8 +32,19 @@ const routes = [
   { pathname: '/not-found', alias: '404.html', includeInSitemap: false }
 ]
 
-// pages other workers serve on this domain that publish no sitemap of their own
-const externalPages = ['/migawki', '/sliding-puzzle']
+// Pages other workers serve on this domain. The first two publish no sitemap of their own.
+// The TV scenes have one (/watch/sitemap.xml, in robots.txt); their two front pages are here
+// as well, so that the main sitemap leads to them.
+const watch = ['en', 'pl', 'x-default'].map(lang => ({
+  lang,
+  href: `https://ciunkos.com${lang === 'pl' ? '/ogladaj' : '/watch'}`
+}))
+const externalPages = [
+  { pathname: '/migawki' },
+  { pathname: '/sliding-puzzle' },
+  { pathname: '/watch', alternates: watch },
+  { pathname: '/ogladaj', alternates: watch }
+]
 
 const main = async () => {
   try {
@@ -86,10 +97,7 @@ const main = async () => {
       await writeFile(`./dist/${alias}`, html, 'utf-8')
     }
 
-    const sitemapUrls = [
-      ...routes,
-      ...externalPages.map(pathname => ({ pathname }))
-    ]
+    const sitemapUrls = [...routes, ...externalPages]
       .filter(route => route.includeInSitemap !== false)
       .map(
         route =>

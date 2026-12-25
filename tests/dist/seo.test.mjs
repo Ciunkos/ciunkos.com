@@ -40,3 +40,25 @@ for (const name of pages) {
     )
   })
 }
+
+// The TV scenes are served by another worker; the main sitemap leads to their two front pages.
+test('the main sitemap has the TV scenes in both languages, each naming the other', () => {
+  const xml = readFileSync(new URL('sitemap.xml', dist), 'utf8')
+  for (const path of ['/watch', '/ogladaj']) {
+    const entry = xml.match(
+      new RegExp(`<url><loc>https://ciunkos\\.com${path}</loc>(.*?)</url>`)
+    )
+    assert.ok(entry, path)
+    for (const [lang, href] of [
+      ['en', '/watch'],
+      ['pl', '/ogladaj'],
+      ['x-default', '/watch']
+    ])
+      assert.ok(
+        entry[1].includes(
+          `hreflang="${lang}" href="https://ciunkos.com${href}"`
+        ),
+        `${path} ${lang}`
+      )
+  }
+})
