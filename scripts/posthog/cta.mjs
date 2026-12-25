@@ -2,6 +2,13 @@
 // destination query strings out of dimensions, including on company profiles.
 const label = value => (/^[a-z0-9_-]{1,90}$/i.test(value || '') ? value : '')
 const selector = 'a[href]'
+// Safari before 15.4 and old Chrome builds have no randomUUID.
+export const viewId = ({ crypto }) =>
+  crypto.randomUUID
+    ? crypto.randomUUID()
+    : Array.from(crypto.getRandomValues(new Uint8Array(16)), byte =>
+        byte.toString(16).padStart(2, '0')
+      ).join('')
 export function describeCta(link) {
   const d = link.dataset
   const outbound = d.track === 'profile_outbound_clicked'
@@ -85,7 +92,7 @@ export function startCtas(ph, win) {
         path,
         lang: doc.documentElement.lang,
         internal,
-        cta_view_id: win.crypto.randomUUID(),
+        cta_view_id: viewId(win),
         view_reason: click ? 'activation' : 'dwell'
       }
       view = { props, clicked: false }

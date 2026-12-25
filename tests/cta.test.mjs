@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { describeCta, startCtas } from '../scripts/posthog/cta.mjs'
+import { describeCta, startCtas, viewId } from '../scripts/posthog/cta.mjs'
 
 const link = (href, dataset = {}) => ({
   href,
@@ -145,4 +145,13 @@ test('views need continuous visible dwell, clicks are linked once and page chang
   see(1)
   t.mock.timers.tick(1200)
   assert.equal(events.length, 4)
+})
+
+test('a browser without crypto.randomUUID still gets a unique view id', () => {
+  const old = {
+    crypto: { getRandomValues: bytes => crypto.getRandomValues(bytes) }
+  }
+  assert.match(viewId(old), /^[0-9a-f]{32}$/)
+  assert.notEqual(viewId(old), viewId(old))
+  assert.match(viewId({ crypto }), /^[0-9a-f-]{36}$/)
 })
