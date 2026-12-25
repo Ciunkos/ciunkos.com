@@ -38,6 +38,8 @@ export const hero = {
 export const recent = {
   hire: 'Hire me',
   services: 'Services',
+  shop: 'Shop: AI at a fixed price',
+  shopPath: '/shop',
   title: 'What I build now, in 2026',
   more: 'All 2026 apps and free tools',
   nowLead:

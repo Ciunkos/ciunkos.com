@@ -252,6 +252,9 @@ const Recent = () => (
       <a className="HireMeLink" href={`${BASE}/hire-me#services`}>
         {locale.recent.services} →
       </a>
+      <a className="HireMeLink" href={BASE + locale.recent.shopPath}>
+        {locale.recent.shop} →
+      </a>
     </p>
     <p className="RecentTitle">{locale.recent.title}</p>
     <ul className="RecentGrid">

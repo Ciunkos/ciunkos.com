@@ -26,6 +26,8 @@ export const hero = {
 export const recent = {
   hire: 'Zatrudnij mnie',
   services: 'Usługi',
+  shop: 'Sklep: AI w stałej cenie',
+  shopPath: '/sklep',
   title: 'Co buduję teraz, w 2026',
   more: 'Wszystkie aplikacje i darmowe narzędzia z 2026',
   nowLead:
