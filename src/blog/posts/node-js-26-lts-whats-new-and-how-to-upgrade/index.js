@@ -22,10 +22,10 @@ const readingTime = str =>
 
 export default {
   name: "Node.js 26 is LTS: what's new since Node.js 24 and how to upgrade",
-  metaTitle: 'Node.js 26 LTS vs 24: Breaking Changes and Upgrade Guide',
+  metaTitle: 'Node.js 26 LTS vs 24 and 22 – EOL dates and upgrade guide',
   slug: 'node-js-26-lts-whats-new-and-how-to-upgrade',
   date: '2026-10-30',
-  updated: '2026-12-19',
+  updated: '2026-12-26',
   bylineLabel: 'Written, edited and reviewed by',
   authors: [
     { id: 'przemyslaw', role: 'Edited and reviewed' },
@@ -48,7 +48,7 @@ export default {
   shareImage,
   markdown,
   metaDescription:
-    'Compare Node.js 24 vs 26 LTS with eight reproducible checks, support dates and fixes for missing Corepack, libatomic, native addons and removed APIs.',
+    'Compare Node.js 26, 24 and 22 LTS support dates. Save EOL dates to your calendar, run eight checks and fix Corepack, libatomic and native addon errors.',
   description:
     'Node.js 26 replaced 24 as the Active LTS line in October 2026 and is supported until April 2029. It turns on Temporal, adds new JavaScript from V8 14.6 and removes APIs deprecated for years. Here is what you gain, what breaks on the way up from Node.js 24 and how to fix it.',
   readingTime: readingTime(markdown)

@@ -1,12 +1,22 @@
-Node.js 26 became the Active LTS release on 28 October 2026. Node.js 24 still gets security fixes until 30 April 2028. If you’re starting a project, choose 26 for built-in Temporal and support through 30 April 2029.
+**Node.js 26 (Lithium) is the Active LTS line as of December 2026.** Choose 26 for a new project if your dependencies support it. Node.js 24 and 22 are in Maintenance LTS. If you run both, test the move off 22 first. Its support ends a year earlier.
 
-## Node.js 24 vs 26 LTS {#compare}
+## Node.js 22 vs 24 vs 26 LTS {#compare}
 
-[Compare eight runtime checks](#runtime-check) or [jump to the upgrade fixes](#migration).
+```chart
+node-support
+```
 
-- **Running 24 in production?** Keep it patched while you test 26 in CI. Check the [support dates for 22, 24 and 26](#schedule) before planning the rollout.
-- **Deploying a Linux container?** The same Dockerfile can build on 24 and fail on 26. Check for [libatomic in the final image](#libatomic) and [Corepack in the build stage](#corepack).
-- **Choosing a version for a new app?** With 26 you can use [Temporal for dates and time zones](#temporal). Check that your [native dependencies](#native-addons) support the new runtime first.
+Check the version inside the running container as well as on your laptop. This command prints the exact version and its LTS codename, if it has one.
+
+```sh
+node -p "process.version + ' ' + (process.release.lts || 'no LTS label')"
+```
+
+An old binary keeps its codename even after support ends. Use the major version in the [release schedule](#schedule) to check support. The [LTS and EOL example](https://ciunkos.com/glossary/lts-and-end-of-life#worked-example) shows how to prioritize two services with different deadlines.
+
+- **Already on 24?** Keep it patched while you [compare eight runtime checks](#runtime-check) in CI. The [rollout checklist](#checklist) covers staging and rollback.
+- **Moving from 22?** Review the [changes in Node.js 24](https://nodejs.org/en/blog/release/v24.0.0) as well. The runtime checks below compare 24 with 26.
+- **New project on 26?** Check [native addon compatibility](#native-addons) before relying on [built-in Temporal](#temporal).
 
 ## Upgrading from Node.js 24 to 26 {#migration}
 
@@ -53,21 +63,11 @@ console.table({
 })
 ```
 
-## Release schedule {#schedule}
+## When does each Node.js LTS version lose support? {#schedule}
 
-[Node.js 26.13.0 'Lithium'](https://nodejs.org/en/blog/release/v26.13.0) is the same code as 26.12.1 with the [LTS](https://ciunkos.com/glossary/lts-and-end-of-life) label switched on. Every LTS line gets a codename. If you already run 26.12.1, only the label changes. To check which line you're on:
+Node.js 26 entered Active LTS on 28 October 2026. The [release schedule](https://github.com/nodejs/Release) puts the transition to Maintenance LTS on 20 October 2027. That transition still leaves 18 months of support, through 30 April 2029.
 
-```javascript
-console.log(process.version, process.release.lts)
-// v26.13.0 Lithium
-```
-
-Where each line stands, per the [Node.js release schedule](https://github.com/nodejs/Release):
-
-- Node.js 26 is Active LTS until 20 October 2027, then moves to Maintenance until its end of life on 30 April 2029.
-- Node.js 24 has been in Maintenance since 20 October 2026 and gets security and critical bug fixes only until its end of life on 30 April 2028.
-- Node.js 22 has been in Maintenance since October 2025 and reaches end of life on 30 April 2027. If you're still on 22, it's the more urgent upgrade.
-- Node.js 25, the odd-numbered release in between, reached end of life in June 2026.
+Node.js 24 entered maintenance on 20 October 2026. Support ends on 30 April 2028 for 24 and on 30 April 2027 for 22. Node.js 25 reached EOL in June 2026, so a higher version number alone tells you little about support. [Save the dates for your version](#compare).
 
 ![Support phases of Node.js 22, 24, 25 and 26, with each line's end of life (EOL). Node.js 22's earlier phases start before 2025, off the left edge.](./images/support-timeline.jpg)
 
@@ -318,7 +318,7 @@ A reinstall only rebuilds if install scripts run. pnpm 10 skips dependency build
 
 ### Removed APIs {#removed-apis}
 
-These were [deprecated](https://nodejs.org/docs/latest-v26.x/api/deprecations.html), most of them for years, and are now gone. Each has a short fix, and several have an [official codemod](https://github.com/nodejs/userland-migrations) that makes the change for you. Codemods rewrite files in place, so run them from the repository root on a clean git tree and review the diff.
+These were [deprecated](https://nodejs.org/docs/latest-v26.x/api/deprecations.html), most of them for years, and are now gone. Each has a short fix, and several have an [official codemod](https://github.com/nodejs/userland-migrations) that makes the change for you. Run the transform on a clean Git branch. Before you accept the diff, check [what a codemod should leave untouched](https://ciunkos.com/glossary/codemod#worked-example).
 
 Start with the `fs` access constants, because they fail silently. `fs.R_OK`, `fs.W_OK` and `fs.X_OK` are now `undefined`, and `fs.accessSync(file, undefined)` only checks that the file exists. A permission check that used them still passes on Node.js 26, even for a read-only file.
 

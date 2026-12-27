@@ -8,6 +8,7 @@ import Layoffs from './Layoffs'
 import Loop from './Loop'
 import MemeLib from './MemeLib'
 import NodeRuntime from './NodeRuntime'
+import NodeSupport from './NodeSupport'
 import OpeningsVsHires from './OpeningsVsHires'
 import Pay from './Pay'
 import Poland from './Poland'
@@ -20,6 +21,7 @@ import Shifts from './Shifts'
    The block's text is the key here. */
 const CHARTS = {
   'node-runtime': NodeRuntime,
+  'node-support': NodeSupport,
   'role-shift': RoleShift,
   'openings-vs-hires': OpeningsVsHires,
   poland: Poland,

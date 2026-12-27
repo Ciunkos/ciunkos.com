@@ -1348,3 +1348,38 @@
   tr:not(:has(.RuntimeChanged)) {
   display: none;
 }
+
+.Viz .SupportDates {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(13px, 3.8vw, 16px);
+  font-variant-numeric: tabular-nums;
+}
+
+.SupportDates :is(th, td) {
+  padding: 10px 3px;
+  border-bottom: 1px solid var(--viz-line);
+  text-align: left;
+}
+
+.SupportDates small {
+  display: block;
+  font-size: 0.88em;
+  font-weight: 400;
+  color: var(--viz-ink-2);
+}
+
+.SupportDates tbody tr:first-child {
+  background: #e4effc;
+}
+
+.Markdown .SupportDates a {
+  color: #114f9f;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.SupportDates :last-child:is(th, td) {
+  text-align: right;
+}
