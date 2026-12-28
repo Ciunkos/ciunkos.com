@@ -51,7 +51,7 @@ export const apps = [
   { id: 'puzzle', path: '/sliding-puzzle', icon: puzzleIcon, hero: true },
   {
     id: 'kalkulator',
-    path: '/kalkulator-b2b-vs-uop-2026',
+    path: '/kalkulator-b2b-vs-uop',
     icon: kalkulatorIcon,
     hero: false
   },

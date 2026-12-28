@@ -98,7 +98,7 @@ export const recent = {
     dns: ['SPF, DKIM, DMARC checker', 'Email DNS grade'],
     configurator: ['Engagement configurator', 'Hours and price range'],
     glossary: ['Glossary', 'AI, email, analytics'],
-    kalkulator: ['B2B vs UoP calculator', 'Polish contracts, 2026'],
+    kalkulator: ['B2B vs UoP calculator', 'Polish contracts, 2027'],
     korpo: ['Korpo Tłumacz', 'Corporate speak into plain words'],
     wyrocznia: ['Wyrocznia', 'Ask Klaudia anything, she says yes or no']
   },

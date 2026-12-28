@@ -89,7 +89,7 @@ export const recent = {
     dns: ['Sprawdź SPF, DKIM, DMARC', 'Ocena DNS poczty'],
     configurator: ['Konfigurator współpracy', 'Godziny i widełki ceny'],
     glossary: ['Słownik', 'AI, poczta, analityka'],
-    kalkulator: ['Kalkulator B2B vs UoP', 'Umowy w Polsce, 2026'],
+    kalkulator: ['Kalkulator B2B vs UoP', 'Umowy w Polsce, 2027'],
     korpo: ['Korpo Tłumacz', 'Korpomowa na ludzki i z powrotem'],
     wyrocznia: ['Wyrocznia', 'Zapytaj Klaudię o cokolwiek: tak albo nie']
   },
