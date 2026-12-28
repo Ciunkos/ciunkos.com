@@ -41,7 +41,7 @@ const Poland = () => {
         viewBox={`0 0 ${width} ${height}`}
         width={width}
         height={height}
-        role="img"
+        role="group"
         aria-label={`${pick(data.subtitle, lang)}. ${pick(data.hint, lang)}`}
       >
         <line
@@ -60,7 +60,7 @@ const Poland = () => {
               key={row.year}
               className={`VizRow${dimmed ? ' dim' : ''}`}
               tabIndex={0}
-              role="listitem"
+              role="img"
               aria-label={pick(data.describe, lang)(
                 row.year,
                 formatNumber(row.value, lang)

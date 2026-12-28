@@ -94,7 +94,7 @@ const RoleShift = () => {
         viewBox={`0 0 ${width} ${height}`}
         width={width}
         height={height}
-        role="img"
+        role="group"
         aria-label={`${pick(data.title, lang)} ${pick(data.subtitle, lang)}`}
       >
         {ticks.map(tick => (
@@ -136,7 +136,7 @@ const RoleShift = () => {
               key={row.id}
               className={`VizRow${dimmed ? ' dim' : ''}`}
               tabIndex={0}
-              role="listitem"
+              role="img"
               aria-label={describe(row)}
               onPointerEnter={() => setActive(row.id)}
               onPointerLeave={() => setActive(null)}

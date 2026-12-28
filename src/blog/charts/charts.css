@@ -1087,6 +1087,7 @@
 
 .Markdown .Meme figcaption a {
   display: inline;
+  text-decoration: underline;
 }
 
 /* a country heading inside the pay chart */

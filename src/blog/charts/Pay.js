@@ -93,7 +93,7 @@ const Pay = () => {
         viewBox={`0 0 ${width} ${height}`}
         width={width}
         height={height}
-        role="img"
+        role="group"
         aria-label={`${pick(data.title, lang)}. ${pick(data.subtitle, lang)}`}
       >
         {ticks.map(tick => (
@@ -144,7 +144,7 @@ const Pay = () => {
               key={row.key}
               className={`VizRow${dimmed ? ' dim' : ''}`}
               tabIndex={0}
-              role="listitem"
+              role="img"
               aria-label={describe(row)}
               onPointerEnter={() => setActive(row.key)}
               onPointerLeave={() => setActive(null)}

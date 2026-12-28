@@ -43,7 +43,7 @@ const Layoffs = () => {
         viewBox={`0 0 ${width} ${height}`}
         width={width}
         height={height}
-        role="img"
+        role="group"
         aria-label={`${pick(data.title, lang)}. ${pick(data.hint, lang)}`}
       >
         <line
@@ -65,7 +65,7 @@ const Layoffs = () => {
               key={index}
               className={`VizRow${dimmed ? ' dim' : ''}`}
               tabIndex={0}
-              role="listitem"
+              role="img"
               aria-label={describe(index)}
               onPointerEnter={() => setActive(index)}
               onPointerLeave={() => setActive(null)}

@@ -88,7 +88,7 @@ const NodeSupport = () => (
               <a
                 href={calendar(major, end)}
                 download={`node-${major}-eol.ics`}
-                aria-label={`Save Node.js ${major} dates (.ics)`}
+                aria-label={`Save .ics with the Node.js ${major} dates`}
               >
                 Save .ics
               </a>
