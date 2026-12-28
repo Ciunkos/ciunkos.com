@@ -7,6 +7,7 @@ import 'styles/common'
 import Main from './Main'
 import { preload } from './routes'
 import { startAnalytics } from './analytics'
+import layOutInStages from './stagedLayout'
 
 let root = null
 
@@ -23,7 +24,10 @@ const rerender = Component => {
   }
 }
 
-preload(window.location.pathname).then(() => rerender(Main))
+preload(window.location.pathname).then(() => {
+  rerender(Main)
+  layOutInStages()
+})
 
 startAnalytics()
 

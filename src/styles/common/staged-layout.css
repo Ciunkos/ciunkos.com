@@ -1,0 +1,12 @@
+/* see src/stagedLayout.js */
+@media screen {
+  html:not([data-laid-out], :has(:target))
+    :is(.Page > main > section ~ section, .SiteFooter):not([data-laid-out]) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1400px;
+  }
+
+  html:not([data-laid-out], :has(:target)) .SiteFooter:not([data-laid-out]) {
+    contain-intrinsic-size: auto 4200px;
+  }
+}
