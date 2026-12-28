@@ -50,11 +50,11 @@ export default () => (
       <p>
         In 2014 I have earned a <em>Bachelor of Science</em> degree in{' '}
         <em>Computer Science</em> at the{' '}
-        <InlineLink href="http://wiz.pwr.edu.pl/en/">
+        <InlineLink href="https://wit.pwr.edu.pl/en/faculty/faculty-profile">
           <em>Faculty of Computer Science and Management</em>
         </InlineLink>{' '}
         of{' '}
-        <InlineLink href="http://pwr.edu.pl/en/">
+        <InlineLink href="https://pwr.edu.pl/en/">
           <em>Wroclaw University of&nbsp;Science and Technology</em>
         </InlineLink>
         .
