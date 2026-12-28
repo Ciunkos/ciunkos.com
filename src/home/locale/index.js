@@ -45,6 +45,7 @@ export const recent = {
   nowLead:
     'Small tools and pages I built and run on Cloudflare in 2026. All free, no account needed.',
   watchPath: '/watch',
+  rosePath: '/rose-and-felix',
   memelibHref: 'https://ciunkos.com/memelib',
   nowTools: 'Smaller free tools:',
   nowNote:
@@ -61,6 +62,7 @@ export const recent = {
     riddle: ['You 🤝 Przemysław?', 'Riddle me this: a hire page'],
     przemo: ['Przemo', 'Flack: DM the AI me, it always replies'],
     migawki: ['Migawki', 'Started as a song, ended as a game'],
+    rose: ['Rose & Felix', 'A bedtime 3D platformer for one or two'],
     puzzle: ['Sliding Puzzle', 'A wooden 15-puzzle you can hear'],
     whiteScreen: ['White screen', 'See every speck while you clean'],
     jwtDecoder: ['JWT decoder', 'Read and verify a token, privately'],
@@ -113,6 +115,7 @@ export const recent = {
       'My collection of memes and reaction GIFs. Search in Polish or English, browse reactions, and copy or download a favorite for the conversation.',
     migawki:
       'It began as a song from an EP called Migawki and ended as an abstract browser game in a rainy night city. All you see are snapshots.',
+    rose: 'A 3D platformer in the browser: a brother and sister fall asleep to Mom’s stories and step inside them. For one or two players, with a gamepad, a keyboard or a phone. In English and Polish.',
     puzzle:
       'A 3D wooden sliding puzzle with pictures, sound and music. No sign-up: your game is saved in the link, so it continues on any device.',
     przemo:

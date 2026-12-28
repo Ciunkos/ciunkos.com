@@ -18,6 +18,13 @@ test('robots.txt allows everything else', () => {
   assert.doesNotMatch(robots, /^Disallow: \/$/m)
 })
 
+test('robots.txt lists the sitemap of the 3D game', () => {
+  assert.match(
+    robots,
+    /^Sitemap: https:\/\/ciunkos\.com\/roza-i-felek\/sitemap\.xml$/m
+  )
+})
+
 // Search engines find a tool's pages through these lines; SEO Desk was missing for its first week.
 test('robots.txt lists the sitemap of every Desk, once', () => {
   const desks = [

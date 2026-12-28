@@ -11,6 +11,7 @@ import avatarIcon from 'apps/2026/icon-avatar.png'
 import watchIcon from 'apps/2026/icon-watch.png'
 // 80 x 80 copy of /sliding-puzzle/icons/icon-192.png
 import puzzleIcon from 'apps/2026/icon-puzzle.png'
+import roseIcon from 'apps/2026/icon-rose.png'
 
 /* Apps and tools from 2026. They live outside this SPA, so links are absolute:
    the router in styled/index.js only intercepts relative links. An entry hosted elsewhere
@@ -45,6 +46,8 @@ export const apps = [
     icon: migawkiIcon,
     hero: true
   },
+  /* A card on /apps only: ten tiles fill the home page's rows of five. */
+  { id: 'rose', path: locale.recent.rosePath, icon: roseIcon, hero: false },
   { id: 'puzzle', path: '/sliding-puzzle', icon: puzzleIcon, hero: true },
   {
     id: 'kalkulator',

@@ -33,6 +33,7 @@ export const recent = {
   nowLead:
     'Małe narzędzia i strony, które zbudowałem i utrzymuję na Cloudflare w 2026. Wszystkie za darmo, bez zakładania konta.',
   watchPath: '/ogladaj',
+  rosePath: '/roza-i-felek',
   memelibHref: 'https://ciunkos.com/memylib',
   nowTools: 'Mniejsze darmowe narzędzia:',
   nowNote:
@@ -49,6 +50,7 @@ export const recent = {
     riddle: ['Ty i Przemysław?', 'Zagadka: strona rekrutacyjna'],
     przemo: ['Przemo', 'Flack: napisz do mnie-AI, zawsze odpisze'],
     migawki: ['Migawki', 'Zaczęło się od piosenki, skończyło na grze'],
+    rose: ['Róża i Felek', 'Bajkowa gra 3D dla jednej lub dwóch osób'],
     puzzle: ['Sliding Puzzle', 'Drewniana piętnastka, którą słychać'],
     whiteScreen: ['Biały ekran', 'Każdy pyłek widać przy czyszczeniu'],
     jwtDecoder: ['Dekoder JWT', 'Odczytaj i sprawdź token, prywatnie'],
@@ -104,6 +106,7 @@ export const recent = {
       'Moja kolekcja memów i GIF-ów do rozmów. Szukaj po polsku lub angielsku, przeglądaj reakcje i kopiuj albo pobierz coś na odpowiedź.',
     migawki:
       'Zaczęło się od piosenki z EP-ki „Migawki”, skończyło na abstrakcyjnej grze w deszczowym, nocnym mieście. Jedyne, co widzisz, to migawki.',
+    rose: 'Platformówka 3D w przeglądarce: rodzeństwo zasypia przy bajkach mamy i trafia do ich środka. Dla jednej lub dwóch osób, na padzie, klawiaturze albo telefonie. Po polsku i angielsku.',
     puzzle:
       'Drewniana układanka 3D z obrazkami, dźwiękiem i muzyką. Bez rejestracji: gra zapisuje się w linku, więc dokończysz ją na dowolnym urządzeniu.',
     przemo:

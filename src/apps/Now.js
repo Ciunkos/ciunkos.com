@@ -11,6 +11,7 @@ import radar from './2026/shot-2026-radar.jpg'
 import riddle from './2026/shot-2026-riddle.jpg'
 import przemo from './2026/shot-2026-przemo.jpg'
 import migawki from './2026/shot-2026-migawki.jpg'
+import rose from './2026/shot-2026-rose.jpg'
 import puzzle from './2026/shot-2026-puzzle.jpg'
 import kalkulator from './2026/shot-2026-kalkulator.jpg'
 import wyrocznia from './2026/shot-2026-wyrocznia.jpg'
@@ -34,6 +35,7 @@ const shots = {
   riddle,
   przemo,
   migawki,
+  rose,
   puzzle,
   kalkulator,
   wyrocznia,
