@@ -15,7 +15,7 @@ import { BOOKED, REPLY, WORK, nomtekContact } from 'utils/availability'
 const URL_ABOUT = 'https://ciunkos.com/about'
 const TITLE = 'About Przemysław Zalewski (Ciunkos), senior full-stack engineer'
 const DESCRIPTION =
-  'Meet the full-stack engineer behind ciunkos.com. Browse projects from Windows Phone apps to web tools and AI agents, or get in touch.'
+  'Meet the full-stack engineer behind ciunkos.com. See how I went from PC games and Windows Phone apps to web development and AI agents.'
 
 const aboutJsonLd = graph(
   {
@@ -59,17 +59,25 @@ const AboutPage = () => (
         <styled.AboutMe spacing-2>
           <p>
             I am Przemysław Zalewski, a senior full-stack engineer and technical
-            lead from Wrocław, Poland. I have shipped React since 2017, with
-            TypeScript and Node.js. Before that I spent ten years on C# and
-            .NET, building my own Windows Phone and Windows Store apps with
-            3.7M+ downloads.
+            lead from Wrocław, Poland.
           </p>
 
           <p>
-            I still get the alerts when something I built breaks. I monitor the
-            service, debug it and ship the fix. Since 2023 I’ve also worked with
-            AI agents. I write tests for the parts that matter and review the
-            changes before they go live.
+            I started with PC games in C++ and DirectX. Then I switched to C#
+            and .NET to build Windows Phone and Windows Store apps. Together,
+            those apps passed 3.7 million downloads.
+          </p>
+
+          <p>
+            I moved into web development and have been shipping React apps since
+            2017, with TypeScript and Node.js. Since 2023 I’ve been working with
+            AI agents. One of my recent projects lets you practise English on a
+            video call with an AI version of me.
+          </p>
+
+          <p>
+            I run what I build. When a service breaks, I get the alert, track
+            down the problem and ship the fix.
           </p>
 
           <p>

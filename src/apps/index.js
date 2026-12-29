@@ -14,18 +14,19 @@ import dates from '../dates.json'
 import { graph, breadcrumbs, personRef, websiteRef } from 'utils/schema'
 
 const URL_APPS = 'https://ciunkos.com/apps'
-const title = 'Ciunkos.com – free web tools and Windows Phone app archive'
+const title = 'Games, apps and free web tools | Ciunkos.com'
 const description =
-  'Browse free web tools, games and earlier projects. See the original Promegle screens, explore Windows Phone apps or open a tool in your browser.'
+  'Explore my projects from PC games and Windows Phone apps to free web tools and AI agents. Try a video call to practise English or play a game in your browser.'
 
 const archive = Object.values(apps)
-// Follow the same order and URLs as the three visible sections.
+const shortcuts = archive.filter(app => app.shortcut !== false)
+// Follow the same order and URLs as the visible links.
 const listed = [
   ...[...cardApps, ...toolApps].map(app => ({
     name: locale.recent.apps[app.id][0],
     url: app.href
   })),
-  ...archive.map(app => ({ name: app.name, url: `${URL_APPS}#${app.slug}` }))
+  ...shortcuts.map(app => ({ name: app.name, url: `${URL_APPS}#${app.slug}` }))
 ]
 const appsJsonLd = graph(
   {
@@ -104,8 +105,9 @@ const AppsPage = () => (
         <h1>Apps and free tools</h1>
 
         <p>
-          Open a tool in your browser or browse my earlier Windows Phone apps,
-          including the original <a href="#promegle">Promegle screenshots</a>.
+          I started out making PC games in C++. Then I built apps for Windows
+          Phone and moved into web development. Now I build AI agents, including
+          one you can practise English with on a video call.
         </p>
         <PortfolioNav onAppsPage />
         <p>
@@ -126,12 +128,11 @@ const AppsPage = () => (
       <Section.Content padding-2 spacing-4>
         <h2>Project archive</h2>
         <p>
-          These are the apps and games from my first decade of development. Pick
-          a project to see how it worked. Open any screenshot to view it at full
-          size.
+          These are some of my first PC games, Windows Phone apps and web
+          projects. Pick one to see how it worked.
         </p>
         <nav className="ArchiveGrid" aria-label="Projects and screenshots">
-          {archive.map(({ slug, icon, name, screenshots }) => {
+          {shortcuts.map(({ slug, icon, name, screenshots }) => {
             const count = Object.keys(screenshots || {}).length
             return (
               <a className="ArchiveLink" href={`#${slug}`} key={slug}>

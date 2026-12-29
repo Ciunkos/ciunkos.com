@@ -17,12 +17,26 @@ test('both portfolio pages link directly to the same three destinations before h
   }
 })
 
-test('every project has a named shortcut and a count matching the actual gallery', () => {
+test('the portfolio tells the four phases in order and leaves the old gallery unlinked', () => {
+  for (const html of [apps, page('about')]) {
+    const intro = html.split('<h1>')[1].split('<nav class="PortfolioNav"')[0]
+    const description = html.match(/<meta [^>]*name="description" content="([^"]+)"/)?.[1]
+    for (const text of [intro, description]) {
+      assert.ok(/games.*Windows Phone.*web.*AI/is.test(text), text?.slice(0, 220))
+      assert.ok(!/promegle/i.test(text))
+    }
+    assert.ok(!html.includes('#promegle'))
+  }
+  assert.ok(apps.includes('id="promegle"'))
+})
+
+test('all other projects have named shortcuts and counts matching their galleries', () => {
   const sections = [...apps.matchAll(/<section [^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)]
     .filter(([, , html]) => html.includes('class="AppHeader '))
   assert.ok(sections.length >= 12)
-  assert.deepEqual(archiveLinks.map(link => link[1]), sections.map(section => section[1]))
-  for (const [, id, html] of sections) {
+  const linked = sections.filter(([, id]) => id !== 'promegle')
+  assert.deepEqual(archiveLinks.map(link => link[1]), linked.map(section => section[1]))
+  for (const [, id, html] of linked) {
     const link = archiveLinks.find(item => item[1] === id)[2]
     assert.ok(link.includes('<strong>'), id)
     // Three sections also have lazy-loaded background images outside the gallery.
@@ -30,7 +44,6 @@ test('every project has a named shortcut and a count matching the actual gallery
     const count = (gallery.match(/<img /g) || []).length
     assert.ok(link.includes(count ? `${count} screenshot` : 'Project notes'), id)
   }
-  assert.match(apps, /href="#promegle"[^>]*>[^<]*Promegle/)
   assert.ok(!apps.includes('is the best client for'))
 })
 

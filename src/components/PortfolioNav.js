@@ -3,9 +3,9 @@ import React from 'react'
 import './PortfolioNav.css'
 
 const sections = [
-  ['now', 'Current apps', 'Games, TV scenes and experiments'],
+  ['now', 'Current apps', 'AI video calls, games and TV scenes'],
   ['tools', 'Free tools', 'Files, email and developer tools'],
-  ['archive', 'Project archive', 'Windows Phone apps and screenshots']
+  ['archive', 'Project archive', 'PC games and Windows Phone apps']
 ]
 
 const PortfolioNav = ({ onAppsPage = false }) => (
