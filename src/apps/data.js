@@ -32,7 +32,11 @@ const {
 export default {
   sandtime,
   koronaKrulow,
-  promegle,
+  promegle: {
+    ...promegle,
+    description:
+      'Promegle was a Windows Phone and web client for Omegle. It paired strangers for one-to-one chats and let you keep several conversations open at once. I built the React interface and the WebRTC video calling system. The screenshots below show the original phone app.'
+  },
   testyPrawoJazdy,
   kwejk,
   ratingSpeed,

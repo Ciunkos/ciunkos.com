@@ -21,11 +21,11 @@ import memelibIcon from './2026/icon-memelib.png'
 
 /* Production screenshots. Memelib is the final card; smaller tools stay in the link list. */
 const lastCard = apps.findIndex(app => app.id === 'korpo')
-const cardApps = [
+export const cardApps = [
   ...apps.slice(0, lastCard + 1),
   { id: 'memelib', href: locale.recent.memelibHref, icon: memelibIcon }
 ]
-const toolApps = apps.slice(lastCard + 1)
+export const toolApps = apps.slice(lastCard + 1)
 const vectorIcon = icon => icon.replace(/apple-touch-icon\.png$/, 'favicon.svg')
 const shots = {
   codewarriors,
@@ -78,10 +78,10 @@ const Now = () => (
           </li>
         ))}
       </ul>
-      <p className="NowTools">
-        {locale.recent.nowTools}{' '}
-        {toolApps.map((app, i) => (
-          <span className="NowToolItem" key={app.id}>
+      <h2 id="tools">Free web tools</h2>
+      <ul className="NowTools">
+        {toolApps.map(app => (
+          <li key={app.id}>
             <a className="NowTool" href={app.href}>
               <img
                 src={toolIcon(app.id) || vectorIcon(app.icon)}
@@ -92,11 +92,9 @@ const Now = () => (
               />
               {locale.recent.apps[app.id][0]}
             </a>
-            {i < toolApps.length - 1 ? ',' : '.'}
-          </span>
+          </li>
         ))}
-      </p>
-      <p className="NowNote">{locale.recent.nowNote}</p>
+      </ul>
     </Section.Content>
   </Section>
 )

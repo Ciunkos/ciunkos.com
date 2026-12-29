@@ -159,22 +159,30 @@
   opacity: 0.85;
 }
 
-.NowNote {
-  opacity: 0.8;
+.Page.Apps main > section:first-child p a {
+  display: inline;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Smaller tools: one paragraph of links, transparent round icons in the text line. */
 .NowTools {
-  line-height: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  column-gap: 20px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .NowTool {
-  display: inline-flex;
+  display: flex;
   flex-direction: row;
-  vertical-align: middle;
   align-items: center;
-  gap: 6px;
-  white-space: nowrap;
+  gap: 10px;
+  padding: 8px 0;
+  min-height: 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
   color: #fff !important;
   text-decoration: underline;
   text-decoration-color: rgba(255, 255, 255, 0.4);
@@ -194,14 +202,53 @@
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
-/* Link and its comma never split across lines. */
-.NowToolItem {
-  white-space: nowrap;
-  margin-right: 0.35em;
-}
-
 @media print {
   .NowApps {
     display: none;
   }
+}
+
+.Page.Apps :is(section[id], #tools) {
+  scroll-margin-top: 72px;
+}
+
+.ArchiveGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 12px;
+}
+
+.ArchiveLink {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(8, 13, 61, 0.45);
+  color: #fff;
+  text-decoration: none;
+}
+
+.ArchiveLink:hover,
+.ArchiveLink:focus-visible {
+  background: rgba(8, 13, 61, 0.8);
+}
+
+.ArchiveLink img {
+  flex: none;
+  border-radius: 8px;
+}
+
+.ArchiveLink small {
+  display: block;
+  margin-top: 4px;
+  color: #e2e7ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.ArchiveBack {
+  align-self: flex-start;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

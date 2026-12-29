@@ -3,6 +3,7 @@ import React from 'react'
 import styled from 'styled'
 import './styles'
 import { Page, Section, ActionButton, InlineLink } from 'components'
+import PortfolioNav from 'components/PortfolioNav'
 import { MailOutline } from 'icons'
 import Social from 'social'
 import cover from './cover.jpg'
@@ -14,7 +15,7 @@ import { BOOKED, REPLY, WORK, nomtekContact } from 'utils/availability'
 const URL_ABOUT = 'https://ciunkos.com/about'
 const TITLE = 'About Przemysław Zalewski (Ciunkos), senior full-stack engineer'
 const DESCRIPTION =
-  'Przemysław Zalewski, senior full-stack engineer and technical lead from Wrocław, Poland. TypeScript, React, Node.js and AI agents.'
+  'Meet the full-stack engineer behind ciunkos.com. Browse projects from Windows Phone apps to web tools and AI agents, or get in touch.'
 
 const aboutJsonLd = graph(
   {
@@ -53,7 +54,7 @@ const AboutPage = () => (
   >
     <Section About cover={cover} priority>
       <Section.Content padding-2 spacing-4>
-        <h1>About me</h1>
+        <h1>Who builds ciunkos.com?</h1>
 
         <styled.AboutMe spacing-2>
           <p>
@@ -65,11 +66,10 @@ const AboutPage = () => (
           </p>
 
           <p>
-            For nine years I have run products end to end at the same agency,
-            solo or with a small team. I own what I ship: I monitor it, run it,
-            debug it and page myself. Since 2023 I have put AI agents to work on
-            real products. They get skills, guardrails, end-to-end tests and
-            observability, and I review what they ship.
+            I still get the alerts when something I built breaks. I monitor the
+            service, debug it and ship the fix. Since 2023 I’ve also worked with
+            AI agents. I write tests for the parts that matter and review the
+            changes before they go live.
           </p>
 
           <p>
@@ -88,15 +88,16 @@ const AboutPage = () => (
             >
               Nomtek
             </InlineLink>{' '}
-            as a Senior Forward Deployed Engineer, in Wrocław or remote. Need
-            web or mobile apps or AI agents built? We are happy to get your
-            project moving. See{' '}
+            as a Senior Forward Deployed Engineer, in Wrocław or remote. For web
+            apps, mobile apps or AI agents, see{' '}
             <InlineLink href="https://ciunkos.com/hire-me">
               how I can help
             </InlineLink>
             , or write to me below.
           </p>
         </styled.AboutMe>
+
+        <PortfolioNav />
 
         <styled.SocialLinks>
           <h2>See my social profiles</h2>

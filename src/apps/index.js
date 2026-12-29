@@ -7,36 +7,33 @@ import { ArrowForward, FileDownload } from 'icons'
 import cover from './cover.jpg'
 import './styles.css'
 import apps from './data'
-import Now from './Now'
-import { apps as nowApps } from 'home/Recent'
+import Now, { cardApps, toolApps } from './Now'
+import PortfolioNav from 'components/PortfolioNav'
 import locale from 'home/locale'
 import dates from '../dates.json'
 import { graph, breadcrumbs, personRef, websiteRef } from 'utils/schema'
 
-/* JSON-LD for /apps: the products first, then the apps that get a card in Now.js. */
-const products = [
-  'vitalsDesk',
-  'seoDesk',
-  'emailTest',
-  'signatureDesk',
-  'dashboardDesk',
-  'evalDesk',
-  'listDesk',
-  'aiVisibility',
-  'quoteDesk'
-]
-const lastCard = nowApps.findIndex(app => app.id === 'korpo')
-const listed = [
-  ...products.map(id => nowApps.find(app => app.id === id)),
-  ...nowApps.slice(0, lastCard + 1)
-]
 const URL_APPS = 'https://ciunkos.com/apps'
+const title = 'Ciunkos.com – free web tools and Windows Phone app archive'
+const description =
+  'Browse free web tools, games and earlier projects. See the original Promegle screens, explore Windows Phone apps or open a tool in your browser.'
+
+const archive = Object.values(apps)
+// Follow the same order and URLs as the three visible sections.
+const listed = [
+  ...[...cardApps, ...toolApps].map(app => ({
+    name: locale.recent.apps[app.id][0],
+    url: app.href
+  })),
+  ...archive.map(app => ({ name: app.name, url: `${URL_APPS}#${app.slug}` }))
+]
 const appsJsonLd = graph(
   {
     '@type': 'CollectionPage',
     '@id': URL_APPS,
     url: URL_APPS,
-    name: 'Apps and free tools by Przemysław Zalewski',
+    name: title,
+    description,
     inLanguage: 'en',
     isPartOf: websiteRef,
     author: personRef,
@@ -49,8 +46,8 @@ const appsJsonLd = graph(
       itemListElement: listed.map((app, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name: locale.recent.apps[app.id][0],
-        url: app.href
+        name: app.name,
+        url: app.url
       }))
     }
   },
@@ -95,8 +92,8 @@ const totalWidth = entries => {
 const AppsPage = () => (
   <Page
     Apps
-    title="Apps and free tools by Przemysław Zalewski"
-    description="Free tools I run in 2026: a Core Web Vitals monitor, email list validator, signature generator, PostHog dashboards, AI prompt testing and AI visibility."
+    title={title}
+    description={description}
     ogUrl="https://ciunkos.com/apps"
     ogImage={new URL(cover, 'https://ciunkos.com/').href}
     jsonLd={appsJsonLd}
@@ -106,31 +103,11 @@ const AppsPage = () => (
       <Section.Content padding-2 spacing-4>
         <h1>Apps and free tools</h1>
 
-        <styled.AppList
-          horizontal
-          wrappable
-          spacing-2
-          vertical-spacing-2
-          media-no-print
-          style={{ paddingTop: 16 }}
-        >
-          {Object.entries(apps).map(([key, { name, icon, slug }]) => (
-            <styled.AppListItem
-              card-1
-              href={`#${slug}`}
-              key={key}
-              tag="a"
-              title={name}
-            >
-              <styled.AppIcon
-                tag="img"
-                src={icon}
-                alt={name}
-                fetchPriority="low"
-              />
-            </styled.AppListItem>
-          ))}
-        </styled.AppList>
+        <p>
+          Open a tool in your browser or browse my earlier Windows Phone apps,
+          including the original <a href="#promegle">Promegle screenshots</a>.
+        </p>
+        <PortfolioNav onAppsPage />
         <p>
           Building a tool for your customers?{' '}
           <a
@@ -145,24 +122,56 @@ const AppsPage = () => (
 
     <Now />
 
-    {Object.values(apps).map(app => (
+    <Section id="archive">
+      <Section.Content padding-2 spacing-4>
+        <h2>Project archive</h2>
+        <p>
+          These are the apps and games from my first decade of development. Pick
+          a project to see how it worked. Open any screenshot to view it at full
+          size.
+        </p>
+        <nav className="ArchiveGrid" aria-label="Projects and screenshots">
+          {archive.map(({ slug, icon, name, screenshots }) => {
+            const count = Object.keys(screenshots || {}).length
+            return (
+              <a className="ArchiveLink" href={`#${slug}`} key={slug}>
+                <img src={icon} width="44" height="44" loading="lazy" alt="" />
+                <span>
+                  <strong>{name}</strong>
+                  <small>
+                    {count
+                      ? `${count} screenshot${count === 1 ? '' : 's'}`
+                      : 'Project notes'}
+                  </small>
+                </span>
+              </a>
+            )
+          })}
+        </nav>
+      </Section.Content>
+    </Section>
+
+    {archive.map(app => (
       <Section key={app.name} cover={app.cover} id={app.slug}>
         <Section.Content full-width spacing-4 padding-2>
           <h2>
             <styled.AppHeader horizontal spacing-2 middle>
-              <styled.AppIcon
-                tag="img"
+              <img
+                className="AppIcon small"
                 src={app.icon}
-                alt={app.name}
-                small
-                center
-                middle
+                alt=""
+                width="40"
+                height="40"
+                loading="lazy"
               />
               <styled.AppName className="stretch">{app.name}</styled.AppName>
             </styled.AppHeader>
           </h2>
 
           <p>{app.description}</p>
+          <a className="ArchiveBack" href="#archive">
+            Back to the project archive
+          </a>
         </Section.Content>
 
         {app.screenshots && (
@@ -221,29 +230,31 @@ const AppsPage = () => (
                   style={{ height: '1px', width: 16 }}
                 />
 
-                {Object.entries(app.screenshots || {}).map(([key, value]) => (
-                  <styled.Card
-                    key={key}
-                    card-1
-                    tag="a"
-                    href={value}
-                    style={{
-                      marginRight: 8,
-                      background: 'rgba(255, 255, 255, 0.1)',
-                      height: dimensions(key).height
-                    }}
-                  >
-                    <img
-                      alt={app.name}
-                      decoding="async"
-                      height={dimensions(key).height}
-                      loading="lazy"
-                      src={value}
-                      style={{ height: dimensions(key).height }}
-                      width={dimensions(key).width}
-                    />
-                  </styled.Card>
-                ))}
+                {Object.entries(app.screenshots || {}).map(
+                  ([key, value], index) => (
+                    <styled.Card
+                      key={key}
+                      card-1
+                      tag="a"
+                      href={value}
+                      style={{
+                        marginRight: 8,
+                        background: 'rgba(255, 255, 255, 0.1)',
+                        height: dimensions(key).height
+                      }}
+                    >
+                      <img
+                        alt={`${app.name} screenshot ${index + 1} of ${Object.keys(app.screenshots).length}`}
+                        decoding="async"
+                        height={dimensions(key).height}
+                        loading="lazy"
+                        src={value}
+                        style={{ height: dimensions(key).height }}
+                        width={dimensions(key).width}
+                      />
+                    </styled.Card>
+                  )
+                )}
 
                 <div
                   className="OverflowLastItemFix"

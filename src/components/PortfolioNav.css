@@ -1,0 +1,37 @@
+.PortfolioNav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 10px;
+}
+
+.PortfolioNav a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-content: center;
+  padding: 14px 16px;
+  background: rgba(8, 13, 61, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.PortfolioNav a::after {
+  content: '→' / '';
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  font-size: 22px;
+}
+
+.PortfolioNav small {
+  grid-column: 1;
+  line-height: 1.4;
+  color: #e2e7ff;
+}
+
+.PortfolioNav a:hover,
+.PortfolioNav a:focus-visible {
+  background: rgba(8, 13, 61, 0.85);
+  border-color: white;
+}

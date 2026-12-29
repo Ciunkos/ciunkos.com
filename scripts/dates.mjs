@@ -26,7 +26,7 @@ if (shallow) {
 
 const pages = {
   '/': ['src/home/index.js', 'src/home/locale', 'src/home/Recent.js'],
-  '/about': ['src/about/index.js'],
+  '/about': ['src/about/index.js', 'src/components/PortfolioNav.js'],
   '/resume': [
     'src/resume/LOCALE',
     'src/resume/sections',
@@ -42,6 +42,7 @@ const pages = {
   '/apps': [
     'src/apps/index.js',
     'src/apps/Now.js',
+    'src/components/PortfolioNav.js',
     'src/apps/data.js',
     'src/home/Recent.js'
   ]
