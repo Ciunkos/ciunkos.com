@@ -38,7 +38,7 @@ export const headingIds = root => {
   })
 }
 
-// GitHub's five kinds, plus tldr for the summary at the top of a post
+// GitHub alerts and article-specific blocks, including a list of section links.
 export const CALLOUT_KINDS = [
   'note',
   'tip',
@@ -46,6 +46,7 @@ export const CALLOUT_KINDS = [
   'warning',
   'caution',
   'tldr',
+  'contents',
   'przemo'
 ]
 

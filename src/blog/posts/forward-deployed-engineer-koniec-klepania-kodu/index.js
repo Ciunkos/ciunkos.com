@@ -9,13 +9,12 @@ const readingTime = text =>
 
 export default {
   name: 'Koniec klepania kodu. Niech żyje Forward Deployed Engineer.',
-  metaTitle:
-    'Forward Deployed Engineer (FDE): kto to jest i ile zarabia w 2026',
+  metaTitle: 'Forward Deployed Engineer (FDE) – kto to i ile zarabia w Polsce?',
   slug: 'forward-deployed-engineer-koniec-klepania-kodu',
   lang: 'pl',
   alternate: 'forward-deployed-engineer-coding-is-dead',
   date: '2026-11-13',
-  updated: '2026-11-13',
+  updated: '2026-12-29',
   bylineLabel: 'Napisali, zbadali i sprawdzili',
   authors: [
     {
@@ -42,7 +41,7 @@ export default {
   shareImage,
   markdown: source,
   metaDescription:
-    'Kim jest Forward Deployed Engineer (FDE), ile zarabia i czemu ofert dla front-endu i mobile ubyło w 2026 o połowę. Pisze full-stack, który został bez klientów.',
+    'Co robi FDE i czym różni się od programisty full stack? Zobacz przykład ze spedycji, stawki z polskich ofert z 2026 roku i wskazówki dla juniorów.',
   description:
     'Ofert dla front-endu i mobile ubyło w rok prawie o połowę, a ofert dla Forward Deployed Engineerów przybyło 4,6 raza. Jestem full-stackiem bez klienta od listopada. Piszę, czym jest rola FDE, ile płaci i jak się do niej przygotować.',
   readingTime: readingTime(source)

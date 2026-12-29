@@ -1,3 +1,28 @@
+## What is a Forward Deployed Engineer (FDE)? {#what-is-fde}
+
+A **Forward Deployed Engineer (FDE)** works directly with a customer to find a problem, write and deploy the software that solves it, and check whether it helps people do their jobs.
+
+Take a dispatcher who copies orders from PDFs. The new importer reads every postcode correctly, but the dispatcher still types each order twice. Why? The importer saves a draft in one system and the driver gets instructions from another. An FDE follows the order all the way to the driver.
+
+> [!CONTENTS]
+>
+> - [FDE vs full-stack](#full-stack)
+> - [Two days in dispatch](#discovery)
+> - [US and Polish pay](#pay)
+> - [Where juniors start](#junior)
+> - [Jobs in Poland](#faq-poland)
+> - [Discuss a project](#hire)
+
+### FDE vs full-stack developer {#full-stack}
+
+One engineer can be both. **Full-stack** describes the parts of the software you work on. You might build the screen where the dispatcher checks an address and the API that sends it to the driver.
+
+**Forward deployed** describes who you work with and what you follow through on. Sit with the dispatcher, trace the duplicate entry and connect the two systems. A week later, count how many orders still need retyping and check how many addresses needed correction.
+
+[This FDE job description](https://openai.com/careers/forward-deployed-engineer-singapore-singapore/) asks for both. The engineer writes front-end and back-end code and tracks whether customers use the software in production.
+
+## Why I started looking at FDE jobs {#job-market}
+
 Since November I have been a programmer without a client. I am a full-stack developer with 15 years of experience, and nobody is buying full-stack development. In the same twelve months, open roles for [Forward Deployed Engineers](https://ciunkos.com/glossary/forward-deployed-engineer) grew 4.6 times.
 
 ```chart
@@ -6,11 +31,6 @@ role-shift
 
 > [!WARNING]
 > I am not neutral. I am looking for a Forward Deployed Engineer role myself, and this post is part of how I look. Every number links to its source.
-
-> [!TLDR]
-> A Forward Deployed Engineer (FDE) is a software engineer who works inside the customer's team and answers for the result the customer gets. AI agents write the code now, so companies pay for what agents can't do: finding the right problem and making the fix stick. Front-end and mobile openings fell by about half in a year. FDE openings grew 4.6 times and are still about 2 in 100 engineering roles. If you write code for a living, start moving now.
-
-Developers: this is a warning from someone who moved too late. Business owners: this is what an FDE does in your company and what it costs. Hiring one? Skip to [Looking for an FDE?](#hire)
 
 ## They took our jobs {#they-took-our-jobs}
 
@@ -42,11 +62,9 @@ poland
 
 The ads came back in 2025. A junior front-end ad still gets 146 applications. I track the Polish numbers on my own [IT job radar](https://ciunkos.com/radar-pracy-it) (in Polish).
 
-At a meetup this week I introduced myself as a _programista bezklientowy_, a clientless programmer. People laughed. Then a few asked how long I had been looking.
+At a meetup in November 2026 I introduced myself as a _programista bezklientowy_, a clientless programmer. People laughed. Then a few asked how long I had been looking.
 
-## What is a Forward Deployed Engineer? {#what-is-fde}
-
-A Forward Deployed Engineer is a software engineer who works inside a customer's team, builds on top of an existing product or model, and answers for whether the customer's problem got solved.
+## Where the FDE role came from {#origins}
 
 Palantir invented the role in the early 2010s and called these engineers Deltas. [Until about 2016](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers) it had more of them than regular software engineers. The split is simple: a product engineer builds one capability for many customers, and a forward deployed engineer uses many capabilities for one customer.
 
@@ -119,7 +137,7 @@ fde-share
 
 My test for real FDE work has three questions. Does the person ship code to production? Do they stay after launch? Does anyone measure the result in money or hours six weeks later? Three yeses, and I don't care what the role is called. I expect every outsourcing and body-leasing company in Poland to repaint itself as FDE within a year, so ask.
 
-## What it pays {#pay}
+## How much does a Forward Deployed Engineer earn in the US and Poland? {#pay}
 
 ```chart
 pay
@@ -127,13 +145,13 @@ pay
 
 These are advertised ranges. In the US, the big labs advertise $180,000 to $320,000 in base salary. In Poland, Google pays an employee about $70,000 a year before bonus and stock, and one agency ad offers senior contractors 250 to 400 zł an hour. Billed 160 hours every month with no leave, that is $120,000 to $190,000 a year. It is the highest range I have seen in a Polish ad, and an ad is not a contract. My own price works out to $90,000.
 
-B2B money is before your own taxes, insurance, holidays and sick days. And the agency market is thinner than it looks: my scan of about 14,000 openings this month found roughly 120 FDE-type roles, about 30 of them in Poland or remote in the EU, and the same end client often appears in four agency ads.
+B2B money is before your own taxes, insurance, holidays and sick days. And the agency market is thinner than it looks: my scan of about 14,000 openings in November 2026 found roughly 120 FDE-type roles, about 30 of them in Poland or remote in the EU, and the same end client often appears in four agency ads.
 
 ## How to get there {#how-to}
 
 ### If you are a junior {#junior}
 
-A panel I sat on this week asked whether programmers will still be needed. My answer surprised the room: juniors today have it better than juniors ten years ago.
+A panel I sat on in November 2026 asked whether programmers will still be needed. My answer surprised the room: juniors today have it better than juniors ten years ago.
 
 Back then you asked on Stack Overflow and waited hours or days for someone experienced to bother answering. Today AI explains a new subject at once, as many times as you need, and you can switch technologies in weeks.
 

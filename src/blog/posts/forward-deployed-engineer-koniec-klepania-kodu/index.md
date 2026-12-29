@@ -1,3 +1,28 @@
+## FDE – co to za stanowisko? {#what-is-fde}
+
+**Forward Deployed Engineer (FDE)** to programista, który razem z klientem ustala, co utrudnia pracę, pisze i wdraża oprogramowanie, a potem sprawdza, czy problem zniknął.
+
+Załóżmy, że spedytor przepisuje zlecenia z PDF-ów. Nowy importer bezbłędnie odczytuje kody pocztowe, a spedytor dalej wpisuje adresy ręcznie. Dlaczego? Importer zapisuje szkic w jednym systemie, a kierowca dostaje trasę z drugiego. FDE sprawdza, jak adres trafia od nadawcy aż do kierowcy.
+
+> [!CONTENTS]
+>
+> - [FDE a full stack](#full-stack)
+> - [Dwa dni w spedycji](#discovery)
+> - [Zarobki w Polsce i USA](#pay)
+> - [Od czego zacząć](#junior)
+> - [Oferty pracy w Polsce](#faq-poland)
+> - [Porozmawiajmy o wdrożeniu](#hire)
+
+### Czym FDE różni się od programisty full stack? {#full-stack}
+
+Można być jednym i drugim. **Full stack** mówi, nad którymi częściami aplikacji pracujesz. W spedycji możesz napisać zarówno formularz, w którym spedytor sprawdza adres, jak i API, które wysyła go kierowcy.
+
+**Forward deployed** mówi, z kim pracujesz i za co odpowiadasz. Siadasz ze spedytorem, sprawdzasz, gdzie musi drugi raz wpisać adres, i łączysz oba systemy. Po tygodniu liczysz, ile zleceń nadal trzeba przepisywać i w ilu trzeba było poprawić adres.
+
+W [tym ogłoszeniu dla FDE](https://openai.com/careers/forward-deployed-engineer-singapore-singapore/) widać oba wymagania. Inżynier pisze kod front-endu i back-endu, a po wdrożeniu sprawdza, czy klienci korzystają z rozwiązania.
+
+## Dlaczego zainteresowałem się pracą FDE {#job-market}
+
 Od listopada jestem programistą bezklientowym. Mam 15 lat doświadczenia jako full-stack i nikt nie kupuje full-stacka. W tych samych dwunastu miesiącach liczba ofert dla [Forward Deployed Engineerów](https://ciunkos.com/slownik/forward-deployed-engineer) wzrosła 4,6 raza.
 
 ```chart
@@ -6,11 +31,6 @@ role-shift
 
 > [!WARNING]
 > Nie jestem neutralny. Sam szukam roli Forward Deployed Engineera, a ten wpis jest częścią tego szukania. Każda liczba ma link do źródła.
-
-> [!TLDR]
-> Forward Deployed Engineer (FDE) to programista, który pracuje w zespole klienta i odpowiada za wynik, który klient dostaje. Kod piszą dziś agenci AI, więc firmy płacą za to, czego agenci nie zrobią: znalezienie właściwego problemu i sprawienie, żeby rozwiązanie się przyjęło. Ofert dla front-endu i mobile ubyło w rok mniej więcej o połowę. Ofert FDE przybyło 4,6 raza i wciąż jest to około 2 na 100 ofert inżynierskich. Jeśli żyjesz z pisania kodu, zacznij się ruszać teraz.
-
-Programisto: to ostrzeżenie od kogoś, kto ruszył się za późno. Właścicielu firmy: zobaczysz, co FDE robi u Ciebie i ile kosztuje. Szukasz FDE? Przejdź do sekcji [Szukasz FDE?](#hire)
 
 ## Zabrali nam robotę {#they-took-our-jobs}
 
@@ -42,11 +62,9 @@ poland
 
 Ogłoszenia wróciły w 2025. Na ogłoszenie dla juniora front-end wciąż przypada 146 aplikacji. Polskie liczby śledzę na własnym [radarze pracy IT](https://ciunkos.com/radar-pracy-it).
 
-Na meetupie w tym tygodniu przedstawiłem się jako programista bezklientowy. Ludzie się zaśmiali. Potem kilka osób zapytało, od kiedy szukam.
+Na meetupie w listopadzie 2026 roku przedstawiłem się jako programista bezklientowy. Ludzie się zaśmiali. Potem kilka osób zapytało, od kiedy szukam.
 
-## Kim jest Forward Deployed Engineer? {#what-is-fde}
-
-Forward Deployed Engineer to programista, który pracuje w zespole klienta, buduje na gotowym produkcie albo modelu i odpowiada za to, czy problem klienta został rozwiązany.
+## Skąd się wzięła rola FDE {#origins}
 
 Rolę wymyślił Palantir na początku lat 2010. i nazwał tych inżynierów Deltami. [Mniej więcej do 2016](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers) miał ich więcej niż zwykłych programistów. Podział jest prosty: programista produktowy buduje jedną funkcję dla wielu klientów, a forward deployed engineer używa wielu funkcji dla jednego klienta.
 
@@ -119,7 +137,7 @@ fde-share
 
 Mój test na prawdziwe FDE ma trzy pytania. Czy ta osoba wdraża kod na produkcję? Czy zostaje po wdrożeniu? Czy ktoś po sześciu tygodniach mierzy wynik w złotówkach albo godzinach? Trzy razy tak i nie obchodzi mnie, jak rola się nazywa. Spodziewam się, że każda firma od outsourcingu i body leasingu w Polsce w ciągu roku przemaluje się na FDE, więc pytaj.
 
-## Ile to płaci {#pay}
+## Ile zarabia Forward Deployed Engineer w Polsce i USA? {#pay}
 
 ```chart
 pay
@@ -127,13 +145,13 @@ pay
 
 To widełki z ogłoszeń. W USA duże laboratoria ogłaszają od 180 do 320 tysięcy dolarów pensji podstawowej, czyli od 730 tysięcy do 1,28 miliona złotych rocznie. W Polsce Google płaci pracownikowi około 280 tysięcy złotych rocznie przed premią i akcjami, a jedno ogłoszenie agencji daje seniorom na kontrakcie 250 do 400 zł za godzinę. Przy 160 godzinach co miesiąc, bez urlopu, to 480 do 770 tysięcy złotych rocznie. To najwyższe widełki, jakie widziałem w polskim ogłoszeniu, a ogłoszenie to nie umowa. Moja cena to 360 tysięcy.
 
-Pieniądze na B2B są przed Twoimi podatkami, ZUS-em, urlopem i chorobowym. A rynek agencji jest cieńszy, niż wygląda: mój przegląd około 14 tysięcy ofert z tego miesiąca znalazł mniej więcej 120 ról typu FDE, z czego około 30 w Polsce albo zdalnie w UE, a ten sam klient końcowy często pojawia się w czterech ogłoszeniach różnych agencji.
+Pieniądze na B2B są przed Twoimi podatkami, ZUS-em, urlopem i chorobowym. A rynek agencji jest cieńszy, niż wygląda: mój przegląd około 14 tysięcy ofert z listopada 2026 roku znalazł mniej więcej 120 ról typu FDE, z czego około 30 w Polsce albo zdalnie w UE, a ten sam klient końcowy często pojawia się w czterech ogłoszeniach różnych agencji.
 
 ## Jak tam dojść {#how-to}
 
 ### Jeśli jesteś juniorem {#junior}
 
-Na panelu, na którym siedziałem w tym tygodniu, padło pytanie, czy programista będzie jeszcze potrzebny. Moja odpowiedź zaskoczyła salę: dzisiejsi juniorzy mają lepiej niż juniorzy dziesięć lat temu.
+Na panelu, na którym siedziałem w listopadzie 2026 roku, padło pytanie, czy programista będzie jeszcze potrzebny. Moja odpowiedź zaskoczyła salę: dzisiejsi juniorzy mają lepiej niż juniorzy dziesięć lat temu.
 
 Wtedy pytałeś na Stack Overflow i czekałeś godzinami albo dniami na łaskawą odpowiedź kogoś z doświadczeniem. Dziś AI tłumaczy nowy temat od ręki, tyle razy, ile potrzebujesz, a technologię zmienisz w tygodnie.
 

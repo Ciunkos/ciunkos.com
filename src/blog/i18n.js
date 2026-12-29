@@ -22,6 +22,7 @@ export const STRINGS = {
       warning: 'Warning',
       caution: 'Caution',
       tldr: 'TL;DR',
+      contents: 'In this article',
       przemo: 'Przemo says'
     },
     alsoIn: 'This post is also available in Polish.',
@@ -45,6 +46,7 @@ export const STRINGS = {
       warning: 'Ostrzeżenie',
       caution: 'Ostrożnie',
       tldr: 'W skrócie',
+      contents: 'W tym artykule',
       przemo: 'Przemo mówi'
     },
     alsoIn: 'Ten wpis jest też dostępny po angielsku.',

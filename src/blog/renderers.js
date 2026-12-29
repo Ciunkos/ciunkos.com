@@ -61,6 +61,13 @@ export const InlineCode = ({ children }) => {
 // "> [!PRZEMO]" is an aside in the author's voice, with his face next to it
 export const Callout = ({ kind, children }) => {
   const label = useStrings().callouts[kind]
+  if (kind === 'contents') {
+    return (
+      <nav className="ArticleGuide" aria-label={label}>
+        {children}
+      </nav>
+    )
+  }
   return (
     <div className={`Callout ${kind}`} role="note" aria-label={label}>
       {kind === 'przemo' && (

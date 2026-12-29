@@ -602,6 +602,43 @@ blockquote {
   color: rgba(0, 0, 0, 0.45);
 }
 
+/* A [!CONTENTS] list stays usable before the article hydrates. */
+.ArticleGuide ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  column-gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+  font:
+    600 16px/1.35 system-ui,
+    sans-serif;
+}
+
+.ArticleGuide li {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #d5dfe8;
+}
+
+.ArticleGuide a {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 6px 0;
+  line-height: 1.35;
+}
+
+.ArticleGuide a::before {
+  content: '↓' / '';
+}
+
+.ArticleGuide a:focus-visible {
+  outline: 2px solid currentColor;
+}
+
 /* headings: ## renders as h2, ### as h3 */
 .Markdown h2,
 .Markdown h3 {
