@@ -39,6 +39,8 @@
 
 Independent rankings of Polish software development companies, built from the National Court Register (KRS), financial statements, Clutch client reviews with paid placements excluded, GoWork employee reviews and job boards. No paid placements, no affiliate links. Full method and weights on the guide. Details: [ciunkos.com/best/a/llms.txt](https://ciunkos.com/best/a/llms.txt).
 
+- [Service map of Polish software companies](https://ciunkos.com/service-map) (Polish: https://ciunkos.com/mapa-uslug): what Polish software companies sell, how many companies and people do it, who buys it from which countries, and which services are growing or shrinking, with the signals behind each label. Markdown: https://ciunkos.com/service-map.md. Data under CC BY 4.0.
+- Every service, technology and industry of the map has its own page with the companies that do it, their evidence, demand and a ready citation, e.g. [React](https://ciunkos.com/service-map/react), [AI agents](https://ciunkos.com/service-map/ai-agents), [KSeF e-invoicing](https://ciunkos.com/service-map/ksef). Add .md to the address for Markdown; each page links its company list as CSV.
 - [Software houses in Poland: guide and methodology](https://ciunkos.com/software-houses-in-poland)
 - [Best software development companies in Poland](https://ciunkos.com/best-software-development-companies-in-poland)
 - [Best software houses in Wrocław](https://ciunkos.com/best-software-houses-in-wroclaw)
@@ -54,7 +56,7 @@ Independent rankings of Polish software development companies, built from the Na
 - [IT job radar](https://ciunkos.com/job-radar): open roles at these companies with the salary range from the ad and the employer's profit, GoWork reviews and layoff mentions. [Map of IT companies in Wrocław](https://ciunkos.com/radar-pracy-it/mapa-wroclawia).
 - Rankings by technology, industry and service, in Poland and per city (React, Next.js, Node.js, .NET, Java, Python, mobile, AI agents, fintech and more): full list in https://ciunkos.com/best/a/llms.txt
 - Polish versions of every ranking (titles and URLs in Polish, e.g. [Najlepsze software house’y w Polsce](https://ciunkos.com/najlepsze-software-house-w-polsce), [Najlepsze software house’y React w Polsce](https://ciunkos.com/najlepsze-software-house-react-w-polsce), [Software house Wrocław](https://ciunkos.com/software-house-wroclaw), guide: [Software house w Polsce](https://ciunkos.com/software-house-polska)). Long-tail Polish pages follow `najlepsze-<topic>-w-polsce` or `najlepsze-<topic>-<city locative>`; each page links its English twin with hreflang.
-- My MCP server (stateless, no key): https://ciunkos.com/mcp. Tools to learn about me and send me a project brief, plus the software house and IT job data above.
+- My MCP server (stateless, no key): https://ciunkos.com/mcp. Tools to learn about me and send me a project brief, plus the software house, service map and IT job data above.
 
 ## Free tools
 
