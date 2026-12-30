@@ -28,6 +28,13 @@ test('blocks below the first section wait, then all get laid out', async t => {
     })
     await page.goto(base + path, { waitUntil: 'commit' })
     await page.locator('.SiteFooter').waitFor({ state: 'attached' })
+    // The parser reaches the footer before the stylesheet arrives over a real
+    // network. Nothing is painted until then, so the rule counts from there.
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll('link[rel="stylesheet"]')].every(
+        link => link.sheet
+      )
+    )
     assert.ok((await waiting(page)) > 2, `${path}: blocks wait`)
     script.resolve()
     await page.waitForFunction(() =>
