@@ -7,6 +7,7 @@ Sitemap: https://ciunkos.com/memelib/sitemap.xml
 Sitemap: https://ciunkos.com/korpo-tlumacz/sitemap.xml
 Sitemap: https://ciunkos.com/wyrocznia/sitemap.xml
 Sitemap: https://ciunkos.com/kalkulator-b2b-vs-uop/sitemap.xml
+Sitemap: https://ciunkos.com/kalkulator-b2b-vs-uop-2026/sitemap.xml
 Sitemap: https://ciunkos.com/hire/sitemap.xml
 Sitemap: https://ciunkos.com/best/a/sitemap.xml
 Sitemap: https://ciunkos.com/business-idea-validator/a/sitemap.xml
