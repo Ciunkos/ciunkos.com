@@ -47,5 +47,8 @@ fetch more code. Same queue contract as PostHog's `array.js` snippet.
 - Manually: `npm ci --ignore-scripts && npm run vendor:posthog`.
 - `node scripts/vendor-posthog.mjs --check --rebuild` proves the vendored file is reproducible.
 - Old versions stay in `src/www/vendor/posthog/` until no Worker points at them.
+- Two rolling builds are supported, the current and the previous one (`scripts/posthog-builds.mjs`):
+  both are always served, so an app can stay one version behind and nothing has to deploy together.
 - After the Pages deploy, sync the copies in the other repos and deploy them:
-  `node scripts/check-posthog-copies.mjs --fix`.
+  `node scripts/check-posthog-copies.mjs --fix`. It refuses to run until the current build is live, and
+  `hamulec/scripts/check-deploy.mjs` stops an app deploy whose build ciunkos.com doesn't serve.
