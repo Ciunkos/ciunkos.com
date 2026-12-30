@@ -2,6 +2,7 @@ const webpack = require('webpack')
 const path = require('path')
 const CopyPlugin = require('copy-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
+const MinimizerPlugin = require('minimizer-webpack-plugin')
 const { StatsWriterPlugin } = require('webpack-stats-plugin')
 
 const { hasWebp } = require('./scripts/cover-loader.cjs')
@@ -12,6 +13,16 @@ const buildPath = resolve(__dirname, 'build')
 const distPath = resolve(__dirname, 'dist')
 
 const production = true
+
+// Terser, as webpack used by default until 5.113. The minifier built into webpack 5.114
+// makes the bundle 9% larger, and in 5.114.2 its output crashes the prerender
+// ("Cannot access 'n' before initialization").
+const minimizer = [
+  new MinimizerPlugin({
+    minify: MinimizerPlugin.terserMinify,
+    minimizerOptions: { compress: { passes: 2 } }
+  })
+]
 
 module.exports = () => {
   const commonPlugins = [
@@ -77,7 +88,7 @@ module.exports = () => {
       },
       devtool: 'source-map',
       // one file per async chunk: the template adds the blog chunk to the posts by its name
-      optimization: { splitChunks: false },
+      optimization: { splitChunks: false, minimizer },
       module: {
         rules: [
           ...commonLoaders,
@@ -125,6 +136,7 @@ module.exports = () => {
     {
       name: 'server',
       target: 'node',
+      optimization: { minimizer },
       entry: './src/server/index.js',
       resolve: {
         modules: [resolve(__dirname, 'src'), 'node_modules']
